@@ -1,0 +1,229 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - link [ref=e4] [cursor=pointer]:
+        - /url: /
+        - generic "Pecunia Studios" [ref=e5]:
+          - generic [aria-hidden] [ref=e6]: PECUNIA
+          - generic [aria-hidden] [ref=e8]: STUDIOS
+      - generic [ref=e9]:
+        - navigation "Primary" [ref=e10]:
+          - list [ref=e11]:
+            - listitem [ref=e12]:
+              - link "Work" [ref=e13] [cursor=pointer]:
+                - /url: /#work
+            - listitem [ref=e14]:
+              - link "Services" [ref=e15] [cursor=pointer]:
+                - /url: /#services
+            - listitem [ref=e16]:
+              - link "Studio" [ref=e17] [cursor=pointer]:
+                - /url: /#studio
+        - generic [ref=e18]:
+          - button "Switch to dark theme" [ref=e19] [cursor=pointer]:
+            - generic [ref=e20]: Dark
+          - link "Start a project" [ref=e21] [cursor=pointer]:
+            - /url: /#contact
+  - main [ref=e22]:
+    - generic [ref=e23]:
+      - heading "Website design, app development and digital marketing." [level=1] [ref=e24]
+      - paragraph [ref=e25]: We help businesses, founders and individuals bring digital projects to life—from websites, apps and branding to advertising, SEO and connected business systems.
+      - paragraph [ref=e26]: You're one move away from...
+      - paragraph [ref=e27]:
+        - generic [aria-hidden] [ref=e28]: Turning Your Ambition Into Income.
+        - generic [ref=e29]: Turning Your Ambition Into Income.
+      - paragraph [ref=e30]: Your business doesn't need more noise. It needs the right move.
+      - paragraph [ref=e31]: Pecunia brings strategy, marketing, technology and automation together to help ambitious businesses move beyond where they are now.
+      - link "Make The Move →" [ref=e32] [cursor=pointer]:
+        - /url: /#contact
+    - region "Our Services" [ref=e33]:
+      - generic [ref=e34]:
+        - generic [ref=e35]:
+          - paragraph [ref=e36]: Capabilities
+          - heading "Our Services" [level=2] [ref=e37]
+          - paragraph [ref=e38]: Six services spanning websites and apps, branding and content, advertising, SEO, AI automation, and EPOS and CRM.
+          - link "View all services" [ref=e39] [cursor=pointer]:
+            - /url: /services
+            - text: View all services
+            - generic [aria-hidden] [ref=e40]: ↗
+        - list [ref=e41]:
+          - listitem [ref=e42]:
+            - link "01 Websites & Apps Premium websites, e-commerce and apps for iOS, Android and Windows." [ref=e43] [cursor=pointer]:
+              - /url: /services/digital-ecommerce
+              - generic [ref=e44]: "01"
+              - generic [ref=e45]:
+                - generic [ref=e46]: Websites & Apps
+                - generic [ref=e47]: Premium websites, e-commerce and apps for iOS, Android and Windows.
+              - generic [aria-hidden] [ref=e48]: ↗
+          - listitem [ref=e49]:
+            - link "02 Branding & Content Logos, visual identity, brand guidelines and creative content." [ref=e50] [cursor=pointer]:
+              - /url: /services/organic-growth-content
+              - generic [ref=e51]: "02"
+              - generic [ref=e52]:
+                - generic [ref=e53]: Branding & Content
+                - generic [ref=e54]: Logos, visual identity, brand guidelines and creative content.
+              - generic [aria-hidden] [ref=e55]: ↗
+          - listitem [ref=e56]:
+            - link "03 Advertising & Campaigns Google, Meta and TikTok advertising, with a defined scope." [ref=e57] [cursor=pointer]:
+              - /url: /services/paid-growth
+              - generic [ref=e58]: "03"
+              - generic [ref=e59]:
+                - generic [ref=e60]: Advertising & Campaigns
+                - generic [ref=e61]: Google, Meta and TikTok advertising, with a defined scope.
+              - generic [aria-hidden] [ref=e62]: ↗
+          - listitem [ref=e63]:
+            - link "04 Search Engine Optimisation Help the right people discover your business." [ref=e64] [cursor=pointer]:
+              - /url: /services/search-visibility
+              - generic [ref=e65]: "04"
+              - generic [ref=e66]:
+                - generic [ref=e67]: Search Engine Optimisation
+                - generic [ref=e68]: Help the right people discover your business.
+              - generic [aria-hidden] [ref=e69]: ↗
+          - listitem [ref=e70]:
+            - link "05 AI Engineering & Automation AI integrations, workflow automation, data connections and dashboards." [ref=e71] [cursor=pointer]:
+              - /url: /services/ai-automation-crm
+              - generic [ref=e72]: "05"
+              - generic [ref=e73]:
+                - generic [ref=e74]: AI Engineering & Automation
+                - generic [ref=e75]: AI integrations, workflow automation, data connections and dashboards.
+              - generic [aria-hidden] [ref=e76]: ↗
+          - listitem [ref=e77]:
+            - link "06 EPOS & CRM EPOS and CRM setup agreed from your requirements." [ref=e78] [cursor=pointer]:
+              - /url: /services/epos-crm
+              - generic [ref=e79]: "06"
+              - generic [ref=e80]:
+                - generic [ref=e81]: EPOS & CRM
+                - generic [ref=e82]: EPOS and CRM setup agreed from your requirements.
+              - generic [aria-hidden] [ref=e83]: ↗
+    - region "Studio" [ref=e84]:
+      - generic [ref=e85]:
+        - paragraph [ref=e86]: Pecunia Studios
+        - heading "Studio" [level=2] [ref=e87]
+        - list [ref=e88]:
+          - listitem [ref=e89]: "Founded: 2023"
+          - listitem [ref=e90]: "Leadership: Marketing + AI Engineering"
+          - listitem [ref=e91]: "Based in: United Kingdom"
+        - generic [ref=e92]:
+          - paragraph [ref=e93]: "Pecunia Studios was founded by a marketing specialist and an AI specialist who shared a belief: modern businesses shouldn't have to choose between great marketing and great technology. The studio was built to bring both together."
+          - paragraph [ref=e94]: Marketing creates demand. Technology creates leverage. Data creates clarity. Automation creates capacity. The work is to connect them.
+        - generic [ref=e95]:
+          - heading "Process" [level=3] [ref=e96]
+          - list [ref=e97]:
+            - listitem [ref=e98]:
+              - button "01 Audit & Architecture +" [ref=e99] [cursor=pointer]:
+                - generic [ref=e100]: "01"
+                - generic [ref=e101]: Audit & Architecture
+                - text: +
+            - listitem [ref=e102]:
+              - button "02 Design & Prototyping +" [ref=e103] [cursor=pointer]:
+                - generic [ref=e104]: "02"
+                - generic [ref=e105]: Design & Prototyping
+                - text: +
+            - listitem [ref=e106]:
+              - button "03 Engineering & Integration +" [ref=e107] [cursor=pointer]:
+                - generic [ref=e108]: "03"
+                - generic [ref=e109]: Engineering & Integration
+                - text: +
+            - listitem [ref=e110]:
+              - button "04 Launch & Growth Loops +" [ref=e111] [cursor=pointer]:
+                - generic [ref=e112]: "04"
+                - generic [ref=e113]: Launch & Growth Loops
+                - text: +
+        - link "About the studio" [ref=e114] [cursor=pointer]:
+          - /url: /about
+    - region "Your business has potential. Let's build the system to capture it." [ref=e115]:
+      - generic [ref=e116]:
+        - generic [ref=e117]:
+          - heading "Your business has potential. Let's build the system to capture it." [level=2] [ref=e118]
+          - paragraph [ref=e119]: Tell us where you are, where you want to go and what's currently standing in the way. We'll identify the opportunities, build the strategy and show you what it would take to get there.
+          - region "What clients say" [ref=e120]:
+            - heading "What clients say" [level=3] [ref=e121]
+            - paragraph [ref=e122]: Client feedback, summarised
+            - generic [ref=e123]:
+              - figure [aria-hidden]:
+                - paragraph: Happy with the ongoing development of CardChart and the creation of AI systems for the trading card market.
+                - generic:
+                  - generic [aria-hidden]: P
+                  - generic:
+                    - strong: Mr Patel
+                    - generic: CardChart
+              - figure [aria-hidden]:
+                - paragraph: Happy with the time taken to create the website and found Rajan and Taran easy to work with.
+                - generic:
+                  - generic [aria-hidden]: LM
+                  - generic:
+                    - strong: Mr Larry M
+                    - generic: Atlantis Linen Services
+              - figure "Mr Gurdip Singh Completely Secured" [ref=e124]:
+                - paragraph [ref=e125]: Pleased with the website created for Completely Secured.
+                - generic [ref=e126]:
+                  - generic [aria-hidden] [ref=e127]: GS
+                  - generic [ref=e128]:
+                    - strong [ref=e129]: Mr Gurdip Singh
+                    - generic [ref=e130]: Completely Secured
+            - generic [ref=e131]:
+              - button "Previous" [ref=e132] [cursor=pointer]
+              - status [ref=e133]:
+                - text: 1 / 3
+                - generic [ref=e134]: . Mr Gurdip Singh, Completely Secured. Pleased with the website created for Completely Secured.
+              - button "Next" [ref=e135] [cursor=pointer]
+              - button "Pause" [ref=e136] [cursor=pointer]
+            - paragraph [ref=e137]: Swipe the card, or use the controls.
+        - generic [ref=e138]:
+          - paragraph [ref=e139]: Scoped enquiry
+          - form "Scoped enquiry" [ref=e140]:
+            - generic [ref=e141]:
+              - generic [ref=e142]: Name
+              - textbox "Name" [ref=e143]:
+                - /placeholder: Your name
+            - generic [ref=e144]:
+              - generic [ref=e145]: Email
+              - textbox "Email" [ref=e146]:
+                - /placeholder: you@business.co.uk
+            - generic [ref=e147]:
+              - generic [ref=e148]: Business
+              - textbox "Business" [ref=e149]:
+                - /placeholder: Business name
+            - generic [ref=e150]:
+              - generic [ref=e151]: Service
+              - combobox "Service" [ref=e153] [cursor=pointer]:
+                - option "Select a service" [selected]
+                - option "Websites & Apps"
+                - option "Branding & Content"
+                - option "Advertising & Campaigns"
+                - option "Search Engine Optimisation"
+                - option "AI Engineering & Automation"
+                - option "EPOS & CRM"
+                - option "Not sure yet"
+            - generic [ref=e154]:
+              - generic [ref=e155]: Details
+              - textbox "Details" [ref=e156]:
+                - /placeholder: The project, the timing, and anything we should know.
+            - button "Submit enquiry" [ref=e159] [cursor=pointer]
+  - contentinfo [ref=e160]:
+    - generic [ref=e161]:
+      - generic [ref=e162]:
+        - paragraph [ref=e163]:
+          - link [ref=e164] [cursor=pointer]:
+            - /url: /
+            - generic "Pecunia Studios" [ref=e165]:
+              - generic [aria-hidden] [ref=e166]: PECUNIA
+              - generic [aria-hidden] [ref=e168]: STUDIOS
+        - paragraph [ref=e169]: Strategy. Technology. Acquisition. Growth.
+      - navigation "Footer" [ref=e170]:
+        - list [ref=e171]:
+          - listitem [ref=e172]:
+            - link "Work" [ref=e173] [cursor=pointer]:
+              - /url: /#work
+          - listitem [ref=e174]:
+            - link "Services" [ref=e175] [cursor=pointer]:
+              - /url: /#services
+          - listitem [ref=e176]:
+            - link "Studio" [ref=e177] [cursor=pointer]:
+              - /url: /#studio
+          - listitem [ref=e178]:
+            - link "Contact" [ref=e179] [cursor=pointer]:
+              - /url: /#contact
+        - link "Start a project" [ref=e180] [cursor=pointer]:
+          - /url: /#contact
+    - paragraph [ref=e181]: © 2026 Pecunia Studios. Company registered in England & Wales.
+  - button "Open Next.js Dev Tools" [ref=e187] [cursor=pointer]

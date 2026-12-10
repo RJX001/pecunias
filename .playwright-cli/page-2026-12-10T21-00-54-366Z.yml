@@ -1,0 +1,257 @@
+- generic [active] [ref=f1e1]:
+  - banner [ref=f1e2]:
+    - generic [ref=f1e3]:
+      - link "Pecunia Studios" [ref=f1e4] [cursor=pointer]:
+        - /url: /
+        - generic "Pecunia Studios" [ref=f1e5]:
+          - generic [aria-hidden] [ref=f1e6]: PECUNIA
+          - generic [aria-hidden] [ref=f1e8]: STUDIOS
+      - generic [ref=f1e9]:
+        - navigation "Primary" [ref=f1e10]:
+          - list [ref=f1e11]:
+            - listitem [ref=f1e12]:
+              - link "Work" [ref=f1e13] [cursor=pointer]:
+                - /url: /#work
+            - listitem [ref=f1e14]:
+              - link "Services" [ref=f1e15] [cursor=pointer]:
+                - /url: /#services
+            - listitem [ref=f1e16]:
+              - link "Studio" [ref=f1e17] [cursor=pointer]:
+                - /url: /#studio
+        - generic [ref=f1e18]:
+          - button "Switch to dark theme" [ref=f1e19] [cursor=pointer]:
+            - generic [ref=f1e20]: Dark
+          - link "Start a project" [ref=f1e21] [cursor=pointer]:
+            - /url: /#contact
+  - main [ref=f1e22]:
+    - region "Web Design, AI & Digital Marketing." [ref=f1e23]:
+      - generic [ref=f1e24]:
+        - generic [ref=f1e25]:
+          - paragraph [ref=f1e26]: PECUNIA STUDIOS · UNITED KINGDOM
+          - heading "Web Design, AI & Digital Marketing." [level=1] [ref=f1e27]
+          - paragraph [ref=f1e28]: Websites, software, and campaigns built as one connected system.
+          - link "Explore our work ↓" [ref=f1e29] [cursor=pointer]:
+            - /url: "#work-archive"
+          - list "Case studies" [ref=f1e30]:
+            - listitem [ref=f1e31]:
+              - button "01 Atlantis" [ref=f1e32] [cursor=pointer]:
+                - generic [ref=f1e33]: "01"
+                - text: Atlantis
+            - listitem [ref=f1e34]:
+              - button "02 CardChart" [ref=f1e35] [cursor=pointer]:
+                - generic [ref=f1e36]: "02"
+                - text: CardChart
+            - listitem [ref=f1e37]:
+              - button "03 Marketplays" [ref=f1e38] [cursor=pointer]:
+                - generic [ref=f1e39]: "03"
+                - text: Marketplays
+            - listitem [ref=f1e40]:
+              - button "04 Completely Secured" [ref=f1e41] [cursor=pointer]:
+                - generic [ref=f1e42]: "04"
+                - text: Completely Secured
+        - button "Open archive 01, Atlantis Linen Services" [ref=f1e45] [cursor=pointer]:
+          - generic [ref=f1e46]:
+            - generic [ref=f1e47]:
+              - generic "Pecunia Studios" [ref=f1e48]:
+                - generic [aria-hidden] [ref=f1e49]: PECUNIA
+                - generic [aria-hidden] [ref=f1e51]: STUDIOS
+              - generic [ref=f1e52]: UK · EST. 2023
+            - generic [ref=f1e53]:
+              - text: Connected Digital Systems
+              - emphasis [ref=f1e54]: "&"
+              - text: Platforms
+            - generic [ref=f1e55]: HOSPITALITY · AI · MARKETPLACES · E‑COMMERCE
+          - generic [ref=f1e56]: ARCHIVE 01
+    - region "Our Services" [ref=f1e58]:
+      - generic [ref=f1e59]:
+        - generic [ref=f1e60]:
+          - paragraph [ref=f1e61]: Capabilities
+          - heading "Our Services" [level=2] [ref=f1e62]
+          - paragraph [ref=f1e63]: Six services spanning websites and apps, branding and content, advertising, SEO, AI automation, and EPOS and CRM.
+          - link "View all services" [ref=f1e64] [cursor=pointer]:
+            - /url: /services
+            - text: View all services
+            - generic [aria-hidden] [ref=f1e65]: ↗
+        - list [ref=f1e66]:
+          - listitem [ref=f1e67]:
+            - link "01 Websites & Apps Premium websites, e-commerce and apps for iOS, Android and Windows." [ref=f1e68] [cursor=pointer]:
+              - /url: /services/digital-ecommerce
+              - generic [ref=f1e69]: "01"
+              - generic [ref=f1e70]:
+                - generic [ref=f1e71]: Websites & Apps
+                - generic [ref=f1e72]: Premium websites, e-commerce and apps for iOS, Android and Windows.
+              - generic [aria-hidden] [ref=f1e73]: ↗
+          - listitem [ref=f1e74]:
+            - link "02 Branding & Content Logos, visual identity, brand guidelines and creative content." [ref=f1e75] [cursor=pointer]:
+              - /url: /services/organic-growth-content
+              - generic [ref=f1e76]: "02"
+              - generic [ref=f1e77]:
+                - generic [ref=f1e78]: Branding & Content
+                - generic [ref=f1e79]: Logos, visual identity, brand guidelines and creative content.
+              - generic [aria-hidden] [ref=f1e80]: ↗
+          - listitem [ref=f1e81]:
+            - link "03 Advertising & Campaigns Google, Meta and TikTok advertising, with a defined scope." [ref=f1e82] [cursor=pointer]:
+              - /url: /services/paid-growth
+              - generic [ref=f1e83]: "03"
+              - generic [ref=f1e84]:
+                - generic [ref=f1e85]: Advertising & Campaigns
+                - generic [ref=f1e86]: Google, Meta and TikTok advertising, with a defined scope.
+              - generic [aria-hidden] [ref=f1e87]: ↗
+          - listitem [ref=f1e88]:
+            - link "04 Search Engine Optimisation Help the right people discover your business." [ref=f1e89] [cursor=pointer]:
+              - /url: /services/search-visibility
+              - generic [ref=f1e90]: "04"
+              - generic [ref=f1e91]:
+                - generic [ref=f1e92]: Search Engine Optimisation
+                - generic [ref=f1e93]: Help the right people discover your business.
+              - generic [aria-hidden] [ref=f1e94]: ↗
+          - listitem [ref=f1e95]:
+            - link "05 AI Engineering & Automation AI integrations, workflow automation, data connections and dashboards." [ref=f1e96] [cursor=pointer]:
+              - /url: /services/ai-automation-crm
+              - generic [ref=f1e97]: "05"
+              - generic [ref=f1e98]:
+                - generic [ref=f1e99]: AI Engineering & Automation
+                - generic [ref=f1e100]: AI integrations, workflow automation, data connections and dashboards.
+              - generic [aria-hidden] [ref=f1e101]: ↗
+          - listitem [ref=f1e102]:
+            - link "06 EPOS & CRM EPOS and CRM setup agreed from your requirements." [ref=f1e103] [cursor=pointer]:
+              - /url: /services/epos-crm
+              - generic [ref=f1e104]: "06"
+              - generic [ref=f1e105]:
+                - generic [ref=f1e106]: EPOS & CRM
+                - generic [ref=f1e107]: EPOS and CRM setup agreed from your requirements.
+              - generic [aria-hidden] [ref=f1e108]: ↗
+    - region "Studio" [ref=f1e109]:
+      - generic [ref=f1e110]:
+        - paragraph [ref=f1e111]: Pecunia Studios
+        - heading "Studio" [level=2] [ref=f1e112]
+        - list [ref=f1e113]:
+          - listitem [ref=f1e114]: "Founded: 2023"
+          - listitem [ref=f1e115]: "Leadership: Marketing + AI Engineering"
+          - listitem [ref=f1e116]: "Based in: United Kingdom"
+        - generic [ref=f1e117]:
+          - paragraph [ref=f1e118]: "Pecunia Studios was founded by a marketing specialist and an AI specialist who shared a belief: modern businesses shouldn't have to choose between great marketing and great technology. The studio was built to bring both together."
+          - paragraph [ref=f1e119]: Marketing creates demand. Technology creates leverage. Data creates clarity. Automation creates capacity. The work is to connect them.
+        - generic [ref=f1e120]:
+          - heading "Process" [level=3] [ref=f1e121]
+          - list [ref=f1e122]:
+            - listitem [ref=f1e123]:
+              - button "01 Audit & Architecture +" [ref=f1e124] [cursor=pointer]:
+                - generic [ref=f1e125]: "01"
+                - generic [ref=f1e126]: Audit & Architecture
+                - text: +
+            - listitem [ref=f1e127]:
+              - button "02 Design & Prototyping +" [ref=f1e128] [cursor=pointer]:
+                - generic [ref=f1e129]: "02"
+                - generic [ref=f1e130]: Design & Prototyping
+                - text: +
+            - listitem [ref=f1e131]:
+              - button "03 Engineering & Integration +" [ref=f1e132] [cursor=pointer]:
+                - generic [ref=f1e133]: "03"
+                - generic [ref=f1e134]: Engineering & Integration
+                - text: +
+            - listitem [ref=f1e135]:
+              - button "04 Launch & Growth Loops +" [ref=f1e136] [cursor=pointer]:
+                - generic [ref=f1e137]: "04"
+                - generic [ref=f1e138]: Launch & Growth Loops
+                - text: +
+        - link "About the studio" [ref=f1e139] [cursor=pointer]:
+          - /url: /about
+    - region "Your business has potential. Let's build the system to capture it." [ref=f1e140]:
+      - generic [ref=f1e141]:
+        - generic [ref=f1e142]:
+          - heading "Your business has potential. Let's build the system to capture it." [level=2] [ref=f1e143]
+          - paragraph [ref=f1e144]: Tell us where you are, where you want to go and what's currently standing in the way. We'll identify the opportunities, build the strategy and show you what it would take to get there.
+          - region "What clients say" [ref=f1e145]:
+            - heading "What clients say" [level=3] [ref=f1e146]
+            - paragraph [ref=f1e147]: Client feedback, summarised
+            - generic [ref=f1e148]:
+              - figure [aria-hidden]:
+                - paragraph: Happy with the time taken to create the website and found Rajan and Taran easy to work with.
+                - generic:
+                  - generic [aria-hidden]: LM
+                  - generic:
+                    - strong: Mr Larry M
+                    - generic: Atlantis Linen Services
+              - figure [aria-hidden]:
+                - paragraph: Pleased with the website created for Completely Secured.
+                - generic:
+                  - generic [aria-hidden]: GS
+                  - generic:
+                    - strong: Mr Gurdip Singh
+                    - generic: Completely Secured
+              - figure "Mr Patel CardChart" [ref=f1e224]:
+                - paragraph [ref=f1e225]: Happy with the ongoing development of CardChart and the creation of AI systems for the trading card market.
+                - generic [ref=f1e226]:
+                  - generic [aria-hidden] [ref=f1e227]: P
+                  - generic [ref=f1e228]:
+                    - strong [ref=f1e229]: Mr Patel
+                    - generic [ref=f1e230]: CardChart
+            - generic [ref=f1e156]:
+              - button "Previous" [ref=f1e157] [cursor=pointer]
+              - status [ref=f1e158]:
+                - text: 3 / 3
+                - generic [ref=f1e159]: . Mr Patel, CardChart. Happy with the ongoing development of CardChart and the creation of AI systems for the trading card market.
+              - button "Next" [ref=f1e160] [cursor=pointer]
+              - button "Pause" [ref=f1e161] [cursor=pointer]
+            - paragraph [ref=f1e162]: Swipe the card, or use the controls.
+        - generic [ref=f1e163]:
+          - paragraph [ref=f1e164]: Scoped enquiry
+          - form "Scoped enquiry" [ref=f1e165]:
+            - generic [ref=f1e166]:
+              - generic [ref=f1e167]: Name
+              - textbox "Name" [ref=f1e168]:
+                - /placeholder: Your name
+            - generic [ref=f1e169]:
+              - generic [ref=f1e170]: Email
+              - textbox "Email" [ref=f1e171]:
+                - /placeholder: you@business.co.uk
+            - generic [ref=f1e172]:
+              - generic [ref=f1e173]: Business
+              - textbox "Business" [ref=f1e174]:
+                - /placeholder: Business name
+            - generic [ref=f1e175]:
+              - generic [ref=f1e176]: Service
+              - combobox "Service" [ref=f1e178] [cursor=pointer]:
+                - option "Select a service" [selected]
+                - option "Websites & Apps"
+                - option "Branding & Content"
+                - option "Advertising & Campaigns"
+                - option "Search Engine Optimisation"
+                - option "AI Engineering & Automation"
+                - option "EPOS & CRM"
+                - option "Not sure yet"
+            - generic [ref=f1e179]:
+              - generic [ref=f1e180]: Details
+              - textbox "Details" [ref=f1e181]:
+                - /placeholder: The project, the timing, and anything we should know.
+            - button "Submit enquiry" [ref=f1e184] [cursor=pointer]
+  - contentinfo [ref=f1e185]:
+    - generic [ref=f1e186]:
+      - generic [ref=f1e187]:
+        - paragraph [ref=f1e188]:
+          - link "Pecunia Studios" [ref=f1e189] [cursor=pointer]:
+            - /url: /
+            - generic "Pecunia Studios" [ref=f1e190]:
+              - generic [aria-hidden] [ref=f1e191]: PECUNIA
+              - generic [aria-hidden] [ref=f1e193]: STUDIOS
+        - paragraph [ref=f1e194]: Strategy. Technology. Acquisition. Growth.
+      - navigation "Footer" [ref=f1e195]:
+        - list [ref=f1e196]:
+          - listitem [ref=f1e197]:
+            - link "Work" [ref=f1e198] [cursor=pointer]:
+              - /url: /#work
+          - listitem [ref=f1e199]:
+            - link "Services" [ref=f1e200] [cursor=pointer]:
+              - /url: /#services
+          - listitem [ref=f1e201]:
+            - link "Studio" [ref=f1e202] [cursor=pointer]:
+              - /url: /#studio
+          - listitem [ref=f1e203]:
+            - link "Contact" [ref=f1e204] [cursor=pointer]:
+              - /url: /#contact
+        - link "Start a project" [ref=f1e205] [cursor=pointer]:
+          - /url: /#contact
+    - paragraph [ref=f1e206]: © 2026 Pecunia Studios. Company registered in England & Wales.
+  - button "Open Next.js Dev Tools" [ref=f1e212] [cursor=pointer]
+  - alert [ref=f1e223]

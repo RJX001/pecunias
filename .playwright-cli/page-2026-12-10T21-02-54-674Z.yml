@@ -1,0 +1,91 @@
+- generic [active] [ref=f4e1]:
+  - banner [ref=f4e2]:
+    - generic [ref=f4e3]:
+      - link "Pecunia Studios" [ref=f4e4] [cursor=pointer]:
+        - /url: /
+        - generic "Pecunia Studios" [ref=f4e5]:
+          - generic [aria-hidden] [ref=f4e6]: PECUNIA
+          - generic [aria-hidden] [ref=f4e8]: STUDIOS
+      - generic [ref=f4e9]:
+        - navigation "Primary" [ref=f4e10]:
+          - list [ref=f4e11]:
+            - listitem [ref=f4e12]:
+              - link "Work" [ref=f4e13] [cursor=pointer]:
+                - /url: /#work
+            - listitem [ref=f4e14]:
+              - link "Services" [ref=f4e15] [cursor=pointer]:
+                - /url: /#services
+            - listitem [ref=f4e16]:
+              - link "Studio" [ref=f4e17] [cursor=pointer]:
+                - /url: /#studio
+        - generic [ref=f4e18]:
+          - button "Switch to dark theme" [ref=f4e19] [cursor=pointer]:
+            - generic [ref=f4e20]: Dark
+          - link "Start a project" [ref=f4e21] [cursor=pointer]:
+            - /url: /#contact
+  - main [ref=f4e22]:
+    - region "About Pecunia Studios" [ref=f4e23]:
+      - generic [ref=f4e24]:
+        - link "← Home" [ref=f4e25] [cursor=pointer]:
+          - /url: /#studio
+        - list [ref=f4e26]:
+          - listitem [ref=f4e27]: "Founded: 2023"
+          - listitem [ref=f4e28]: "Leadership: Marketing + AI Engineering"
+          - listitem [ref=f4e29]: "Based in: United Kingdom"
+        - heading "About Pecunia Studios" [level=1] [ref=f4e30]
+        - generic [ref=f4e31]:
+          - paragraph [ref=f4e32]: "Pecunia Studios was founded by a marketing specialist and an AI specialist who shared a belief: modern businesses shouldn't have to choose between great marketing and great technology. The studio was built to bring both together."
+          - paragraph [ref=f4e33]: Marketing creates demand. Technology creates leverage. Data creates clarity. Automation creates capacity. The work is to connect them.
+          - paragraph [ref=f4e34]: Pecunia Studios works with ambitious businesses to build stronger digital ecosystems and to create systems capable of scaling with them.
+          - paragraph [ref=f4e35]: We're not interested in being another name on your supplier list. We're here to build what's next.
+        - generic [ref=f4e36]:
+          - heading "Process" [level=3] [ref=f4e37]
+          - list [ref=f4e38]:
+            - listitem [ref=f4e39]:
+              - button "01 Audit & Architecture +" [ref=f4e40] [cursor=pointer]:
+                - generic [ref=f4e41]: "01"
+                - generic [ref=f4e42]: Audit & Architecture
+                - text: +
+            - listitem [ref=f4e43]:
+              - button "02 Design & Prototyping +" [ref=f4e44] [cursor=pointer]:
+                - generic [ref=f4e45]: "02"
+                - generic [ref=f4e46]: Design & Prototyping
+                - text: +
+            - listitem [ref=f4e47]:
+              - button "03 Engineering & Integration +" [ref=f4e48] [cursor=pointer]:
+                - generic [ref=f4e49]: "03"
+                - generic [ref=f4e50]: Engineering & Integration
+                - text: +
+            - listitem [ref=f4e51]:
+              - button "04 Launch & Growth Loops +" [ref=f4e52] [cursor=pointer]:
+                - generic [ref=f4e53]: "04"
+                - generic [ref=f4e54]: Launch & Growth Loops
+                - text: +
+  - contentinfo [ref=f4e55]:
+    - generic [ref=f4e56]:
+      - generic [ref=f4e57]:
+        - paragraph [ref=f4e58]:
+          - link "Pecunia Studios" [ref=f4e59] [cursor=pointer]:
+            - /url: /
+            - generic "Pecunia Studios" [ref=f4e60]:
+              - generic [aria-hidden] [ref=f4e61]: PECUNIA
+              - generic [aria-hidden] [ref=f4e63]: STUDIOS
+        - paragraph [ref=f4e64]: Strategy. Technology. Acquisition. Growth.
+      - navigation "Footer" [ref=f4e65]:
+        - list [ref=f4e66]:
+          - listitem [ref=f4e67]:
+            - link "Work" [ref=f4e68] [cursor=pointer]:
+              - /url: /#work
+          - listitem [ref=f4e69]:
+            - link "Services" [ref=f4e70] [cursor=pointer]:
+              - /url: /#services
+          - listitem [ref=f4e71]:
+            - link "Studio" [ref=f4e72] [cursor=pointer]:
+              - /url: /#studio
+          - listitem [ref=f4e73]:
+            - link "Contact" [ref=f4e74] [cursor=pointer]:
+              - /url: /#contact
+        - link "Start a project" [ref=f4e75] [cursor=pointer]:
+          - /url: /#contact
+    - paragraph [ref=f4e76]: © 2026 Pecunia Studios. Company registered in England & Wales.
+  - button "Open Next.js Dev Tools" [ref=f4e82] [cursor=pointer]

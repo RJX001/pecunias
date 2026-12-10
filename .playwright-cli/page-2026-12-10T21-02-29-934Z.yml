@@ -1,0 +1,135 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - link "Pecunia Studios" [ref=e4] [cursor=pointer]:
+        - /url: /
+        - generic "Pecunia Studios" [ref=e5]:
+          - generic [aria-hidden] [ref=e6]: PECUNIA
+          - generic [aria-hidden] [ref=e8]: STUDIOS
+      - generic [ref=e9]:
+        - navigation "Primary" [ref=e10]:
+          - list [ref=e11]:
+            - listitem [ref=e12]:
+              - link "Work" [ref=e13] [cursor=pointer]:
+                - /url: /#work
+            - listitem [ref=e14]:
+              - link "Services" [ref=e15] [cursor=pointer]:
+                - /url: /#services
+            - listitem [ref=e16]:
+              - link "Studio" [ref=e17] [cursor=pointer]:
+                - /url: /#studio
+        - generic [ref=e18]:
+          - button "Switch to dark theme" [ref=e19] [cursor=pointer]:
+            - generic [ref=e20]: Dark
+          - link "Start a project" [ref=e21] [cursor=pointer]:
+            - /url: /#contact
+  - main [ref=e22]:
+    - generic [ref=e23]:
+      - navigation "Our Services" [ref=e24]:
+        - list [ref=e25]:
+          - listitem [ref=e26]:
+            - link "Websites & Apps" [ref=e27] [cursor=pointer]:
+              - /url: /services/digital-ecommerce
+          - listitem [ref=e28]:
+            - link "Branding & Content" [ref=e29] [cursor=pointer]:
+              - /url: /services/organic-growth-content
+          - listitem [ref=e30]:
+            - link "Advertising & Campaigns" [ref=e31] [cursor=pointer]:
+              - /url: /services/paid-growth
+          - listitem [ref=e32]:
+            - link "Search Engine Optimisation" [ref=e33] [cursor=pointer]:
+              - /url: /services/search-visibility
+          - listitem [ref=e34]:
+            - link "AI Engineering & Automation" [ref=e35] [cursor=pointer]:
+              - /url: /services/ai-automation-crm
+          - listitem [ref=e36]:
+            - link "EPOS & CRM" [ref=e37] [cursor=pointer]:
+              - /url: /services/epos-crm
+      - generic [ref=e38]:
+        - navigation "Breadcrumb" [ref=e39]:
+          - list [ref=e40]:
+            - listitem [ref=e41]:
+              - link "Home" [ref=e42] [cursor=pointer]:
+                - /url: /
+            - listitem [ref=e43]:
+              - generic [aria-hidden] [ref=e44]: /
+              - generic [ref=e45]: Services
+        - paragraph [ref=e46]: Capabilities
+        - heading "Our Services" [level=1] [ref=e47]
+        - paragraph [ref=e48]: Six services spanning websites and apps, branding and content, advertising, SEO, AI automation, and EPOS and CRM.
+        - list [ref=e49]:
+          - listitem [ref=e50]:
+            - link "01 Websites & Apps Premium websites, e-commerce and apps for iOS, Android and Windows." [ref=e51] [cursor=pointer]:
+              - /url: /services/digital-ecommerce
+              - generic [ref=e52]: "01"
+              - generic [ref=e53]:
+                - heading "Websites & Apps" [level=2] [ref=e54]
+                - paragraph [ref=e55]: Premium websites, e-commerce and apps for iOS, Android and Windows.
+              - generic [aria-hidden] [ref=e56]: ↗
+          - listitem [ref=e57]:
+            - link "02 Branding & Content Logos, visual identity, brand guidelines and creative content." [ref=e58] [cursor=pointer]:
+              - /url: /services/organic-growth-content
+              - generic [ref=e59]: "02"
+              - generic [ref=e60]:
+                - heading "Branding & Content" [level=2] [ref=e61]
+                - paragraph [ref=e62]: Logos, visual identity, brand guidelines and creative content.
+              - generic [aria-hidden] [ref=e63]: ↗
+          - listitem [ref=e64]:
+            - link "03 Advertising & Campaigns Google, Meta and TikTok advertising, with a defined scope." [ref=e65] [cursor=pointer]:
+              - /url: /services/paid-growth
+              - generic [ref=e66]: "03"
+              - generic [ref=e67]:
+                - heading "Advertising & Campaigns" [level=2] [ref=e68]
+                - paragraph [ref=e69]: Google, Meta and TikTok advertising, with a defined scope.
+              - generic [aria-hidden] [ref=e70]: ↗
+          - listitem [ref=e71]:
+            - link "04 Search Engine Optimisation Help the right people discover your business." [ref=e72] [cursor=pointer]:
+              - /url: /services/search-visibility
+              - generic [ref=e73]: "04"
+              - generic [ref=e74]:
+                - heading "Search Engine Optimisation" [level=2] [ref=e75]
+                - paragraph [ref=e76]: Help the right people discover your business.
+              - generic [aria-hidden] [ref=e77]: ↗
+          - listitem [ref=e78]:
+            - link "05 AI Engineering & Automation AI integrations, workflow automation, data connections and dashboards." [ref=e79] [cursor=pointer]:
+              - /url: /services/ai-automation-crm
+              - generic [ref=e80]: "05"
+              - generic [ref=e81]:
+                - heading "AI Engineering & Automation" [level=2] [ref=e82]
+                - paragraph [ref=e83]: AI integrations, workflow automation, data connections and dashboards.
+              - generic [aria-hidden] [ref=e84]: ↗
+          - listitem [ref=e85]:
+            - link "06 EPOS & CRM EPOS and CRM setup agreed from your requirements." [ref=e86] [cursor=pointer]:
+              - /url: /services/epos-crm
+              - generic [ref=e87]: "06"
+              - generic [ref=e88]:
+                - heading "EPOS & CRM" [level=2] [ref=e89]
+                - paragraph [ref=e90]: EPOS and CRM setup agreed from your requirements.
+              - generic [aria-hidden] [ref=e91]: ↗
+  - contentinfo [ref=e92]:
+    - generic [ref=e93]:
+      - generic [ref=e94]:
+        - paragraph [ref=e95]:
+          - link "Pecunia Studios" [ref=e96] [cursor=pointer]:
+            - /url: /
+            - generic "Pecunia Studios" [ref=e97]:
+              - generic [aria-hidden] [ref=e98]: PECUNIA
+              - generic [aria-hidden] [ref=e100]: STUDIOS
+        - paragraph [ref=e101]: Strategy. Technology. Acquisition. Growth.
+      - navigation "Footer" [ref=e102]:
+        - list [ref=e103]:
+          - listitem [ref=e104]:
+            - link "Work" [ref=e105] [cursor=pointer]:
+              - /url: /#work
+          - listitem [ref=e106]:
+            - link "Services" [ref=e107] [cursor=pointer]:
+              - /url: /#services
+          - listitem [ref=e108]:
+            - link "Studio" [ref=e109] [cursor=pointer]:
+              - /url: /#studio
+          - listitem [ref=e110]:
+            - link "Contact" [ref=e111] [cursor=pointer]:
+              - /url: /#contact
+        - link "Start a project" [ref=e112] [cursor=pointer]:
+          - /url: /#contact
+    - paragraph [ref=e113]: © 2026 Pecunia Studios. Company registered in England & Wales.
