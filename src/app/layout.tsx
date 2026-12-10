@@ -5,6 +5,7 @@ import {
   Montserrat,
   Plus_Jakarta_Sans,
 } from "next/font/google";
+import { ScrollToTop } from "@/components/ScrollToTop";
 import { ThemeProvider, themeInitScript } from "@/components/theme/ThemeProvider";
 import "./globals.css";
 
@@ -73,7 +74,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
       </head>
       <body className="min-h-full bg-bg font-sans text-fg antialiased">
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <ScrollToTop />
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );
