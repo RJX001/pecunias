@@ -1,0 +1,245 @@
+- generic [active] [ref=e1]:
+  - button "Open Next.js Dev Tools" [ref=e318] [cursor=pointer]
+  - alert [ref=e322]: Websites & Apps
+  - banner [ref=e323]:
+    - generic [ref=e324]:
+      - link "Pecunia Studios" [ref=e325] [cursor=pointer]:
+        - /url: /
+        - generic "Pecunia Studios" [ref=e326]:
+          - generic [aria-hidden] [ref=e327]: PECUNIA
+          - generic [aria-hidden] [ref=e329]: STUDIOS
+      - generic [ref=e330]:
+        - navigation "Primary" [ref=e331]:
+          - list [ref=e332]:
+            - listitem [ref=e333]:
+              - link "Work" [ref=e334] [cursor=pointer]:
+                - /url: /#work
+            - listitem [ref=e335]:
+              - link "Services" [ref=e336] [cursor=pointer]:
+                - /url: /#services
+            - listitem [ref=e337]:
+              - link "Studio" [ref=e338] [cursor=pointer]:
+                - /url: /#studio
+        - generic [ref=e339]:
+          - button "Switch to dark theme" [ref=e340] [cursor=pointer]:
+            - generic [ref=e341]: Dark
+          - link "Start a project" [ref=e342] [cursor=pointer]:
+            - /url: /#contact
+  - main [ref=e343]:
+    - generic [ref=e344]:
+      - navigation "Our Services" [ref=e345]:
+        - list [ref=e346]:
+          - listitem [ref=e347]:
+            - link "Websites & Apps" [ref=e348] [cursor=pointer]:
+              - /url: /services/digital-ecommerce
+          - listitem [ref=e349]:
+            - link "Branding & Content" [ref=e350] [cursor=pointer]:
+              - /url: /services/organic-growth-content
+          - listitem [ref=e351]:
+            - link "Advertising & Campaigns" [ref=e352] [cursor=pointer]:
+              - /url: /services/paid-growth
+          - listitem [ref=e353]:
+            - link "Search Engine Optimisation" [ref=e354] [cursor=pointer]:
+              - /url: /services/search-visibility
+          - listitem [ref=e355]:
+            - link "AI Engineering & Automation" [ref=e356] [cursor=pointer]:
+              - /url: /services/ai-automation-crm
+          - listitem [ref=e357]:
+            - link "EPOS & CRM" [ref=e358] [cursor=pointer]:
+              - /url: /services/epos-crm
+      - generic [ref=e359]:
+        - navigation "Breadcrumb" [ref=e360]:
+          - list [ref=e361]:
+            - listitem [ref=e362]:
+              - link "Home" [ref=e363] [cursor=pointer]:
+                - /url: /
+            - listitem [ref=e364]:
+              - generic [aria-hidden] [ref=e365]: /
+              - link "Services" [ref=e366] [cursor=pointer]:
+                - /url: /services
+            - listitem [ref=e367]:
+              - generic [aria-hidden] [ref=e368]: /
+              - generic [ref=e369]: Websites & Apps
+        - generic [ref=e371]:
+          - paragraph [ref=e372]: 01 / Pecunia Studios
+          - heading "Websites & Apps" [level=1] [ref=e373]
+          - paragraph [ref=e374]: Premium websites, e-commerce and apps for iOS, Android and Windows.
+          - generic [ref=e375]:
+            - paragraph [ref=e376]: We design and build premium websites and e-commerce, and we design and develop apps for iOS, Android and Windows. Web apps, portals and dashboards can be included when the scope needs them.
+            - paragraph [ref=e377]: App work can cover interface design, user journeys, prototypes and development for the platforms you agree. Preparing a build is not store approval. Apple, Google and Microsoft decide whether an app is accepted.
+            - paragraph [ref=e378]:
+              - text: Logo design and brand guidelines are part of
+              - link "Branding & Content" [ref=e379] [cursor=pointer]:
+                - /url: /services/organic-growth-content
+              - text: .
+            - paragraph [ref=e380]:
+              - text: The Premium Websites examples are website projects. They are not evidence of a delivered iOS, Android or Windows app.
+              - link "View Premium Websites" [ref=e381] [cursor=pointer]:
+                - /url: /#premium-websites
+              - text: .
+          - generic [ref=e382]:
+            - link "Start a project" [ref=e383] [cursor=pointer]:
+              - /url: /?service=0#contact
+            - link "WHAT WE DO ↓" [ref=e384] [cursor=pointer]:
+              - /url: "#what-we-do"
+        - region "Selected website work" [ref=e385]:
+          - article [ref=e386]:
+            - img "homepage preview of Atlantis Linen Services" [ref=e387]
+            - heading "Atlantis Linen Services" [level=2] [ref=e388]
+            - paragraph [ref=e389]: Website design and content for a linen hire service used by UK hotels, serviced apartments and restaurants.
+            - link "Visit site ↗" [ref=e390] [cursor=pointer]:
+              - /url: https://atlantislinenservices.co.uk/
+          - article [ref=e391]:
+            - img "homepage preview of Completely Secured" [ref=e392]
+            - heading "Completely Secured" [level=2] [ref=e393]
+            - paragraph [ref=e394]: E-commerce website design bringing bollard products and installation services together.
+            - link "Visit site ↗" [ref=e395] [cursor=pointer]:
+              - /url: https://completelysecured.co.uk/
+        - generic [ref=e396]:
+          - generic [ref=e397]:
+            - generic [ref=e398]: "01"
+            - heading "What we do" [level=2] [ref=e399]
+          - list [ref=e400]:
+            - listitem [ref=e401]:
+              - generic [ref=e402]:
+                - generic [ref=e403]: "01"
+                - strong [ref=e404]: Premium websites
+              - paragraph [ref=e405]: Page structure, messaging and responsive layouts shaped around the people who will use the site. Motion is used where it helps explain the offer, not as decoration for its own sake.
+            - listitem [ref=e406]:
+              - generic [ref=e407]:
+                - generic [ref=e408]: "02"
+                - strong [ref=e409]: E-commerce
+              - paragraph [ref=e410]: Storefront design, product structure and the journey from browsing to purchase. Shopify can be the build route where it fits. Payment, fulfilment and other connections are included only when they are agreed in the scope.
+            - listitem [ref=e411]:
+              - generic [ref=e412]:
+                - generic [ref=e413]: "03"
+                - strong [ref=e414]: App UX and prototypes
+              - paragraph [ref=e415]: Interface design, user journeys and prototypes so the main screens can be reviewed before a full build. The prototype shows the agreed flows. It is not a store listing.
+            - listitem [ref=e416]:
+              - generic [ref=e417]:
+                - generic [ref=e418]: "04"
+                - strong [ref=e419]: iOS, Android and Windows apps
+              - paragraph [ref=e420]: Development for the platforms named in the scope, with the differences between them explained in plain English. We can prepare a build and describe the launch steps we are responsible for. We do not promise App Store, Google Play or Microsoft Store approval.
+            - listitem [ref=e421]:
+              - generic [ref=e422]:
+                - generic [ref=e423]: "05"
+                - strong [ref=e424]: Web apps, portals and dashboards
+              - paragraph [ref=e425]: Logged-in web apps, portals and dashboards where the brief needs them, with access suited to the people who will use them. What the screen shows is agreed from the decisions your team needs to make.
+            - listitem [ref=e426]:
+              - generic [ref=e427]:
+                - generic [ref=e428]: "06"
+                - strong [ref=e429]: Custom development
+              - paragraph [ref=e430]: Forms, booking journeys and connections to tools you already use. The technical approach follows the problem, the access available and the agreed scope.
+        - generic [ref=e431]:
+          - generic [ref=e432]:
+            - generic [ref=e433]: "02"
+            - heading "Why it matters" [level=2] [ref=e434]
+          - paragraph [ref=e435]: Clear commercial objectives · Defined KPIs · Transparent reporting
+          - list [ref=e436]:
+            - listitem [ref=e437]:
+              - heading "A clear route to action" [level=3] [ref=e438]
+            - listitem [ref=e439]:
+              - heading "Built around your operation" [level=3] [ref=e440]
+            - listitem [ref=e441]:
+              - heading "Quality beyond the visuals" [level=3] [ref=e442]
+            - listitem [ref=e443]:
+              - heading "Room to develop" [level=3] [ref=e444]
+        - generic [ref=e445]:
+          - generic [ref=e446]:
+            - generic [ref=e447]: "03"
+            - heading "Studio approach" [level=2] [ref=e448]
+          - list [ref=e449]:
+            - listitem [ref=e450]:
+              - generic [ref=e451]: "01"
+              - heading "Discover and scope" [level=3] [ref=e452]
+              - paragraph [ref=e453]: We map the audience, the goals and the systems already in place. Then we agree what the project includes, and what it does not.
+            - listitem [ref=e454]:
+              - generic [ref=e455]: "02"
+              - heading "Design and prototype" [level=3] [ref=e456]
+              - paragraph [ref=e457]: We review the structure, the visual direction and the main journeys before the full build. For an app, that includes the key screens and the path through them.
+            - listitem [ref=e458]:
+              - generic [ref=e459]: "03"
+              - heading "Build and connect" [level=3] [ref=e460]
+              - paragraph [ref=e461]: We build the pages or screens that were agreed, and connect the services in scope. The main journeys are then tested on the devices that matter.
+            - listitem [ref=e462]:
+              - generic [ref=e463]: "04"
+              - heading "Launch and hand over" [level=3] [ref=e464]
+              - paragraph [ref=e465]: We check the release we are responsible for, explain how to manage it, and agree any further support. Where an app needs a store listing, approval stays with that platform.
+        - generic [ref=e466]:
+          - generic [ref=e467]:
+            - generic [ref=e468]: "04"
+            - heading "Common questions" [level=2] [ref=e469]
+          - generic [ref=e470]:
+            - group [ref=e471]:
+              - generic "What is included in a website or app project?" [ref=e472] [cursor=pointer]
+            - group [ref=e473]:
+              - generic "Which app platforms can you work on?" [ref=e474] [cursor=pointer]
+            - group [ref=e475]:
+              - generic "Can you guarantee an app will be approved?" [ref=e476] [cursor=pointer]
+            - group [ref=e477]:
+              - generic "Do you design the logo as part of the website?" [ref=e478] [cursor=pointer]
+            - group [ref=e479]:
+              - generic "How much will it cost and how long will it take?" [ref=e480] [cursor=pointer]
+        - generic [ref=e481]:
+          - generic [ref=e482]:
+            - generic [ref=e483]: "05"
+            - heading "Other services" [level=2] [ref=e484]
+          - list [ref=e485]:
+            - listitem [ref=e486]:
+              - link "Branding & Content" [ref=e487] [cursor=pointer]:
+                - /url: /services/organic-growth-content
+                - text: Branding & Content
+                - generic [aria-hidden] [ref=e488]: ↗
+            - listitem [ref=e489]:
+              - link "Advertising & Campaigns" [ref=e490] [cursor=pointer]:
+                - /url: /services/paid-growth
+                - text: Advertising & Campaigns
+                - generic [aria-hidden] [ref=e491]: ↗
+            - listitem [ref=e492]:
+              - link "Search Engine Optimisation" [ref=e493] [cursor=pointer]:
+                - /url: /services/search-visibility
+                - text: Search Engine Optimisation
+                - generic [aria-hidden] [ref=e494]: ↗
+            - listitem [ref=e495]:
+              - link "AI Engineering & Automation" [ref=e496] [cursor=pointer]:
+                - /url: /services/ai-automation-crm
+                - text: AI Engineering & Automation
+                - generic [aria-hidden] [ref=e497]: ↗
+            - listitem [ref=e498]:
+              - link "EPOS & CRM" [ref=e499] [cursor=pointer]:
+                - /url: /services/epos-crm
+                - text: EPOS & CRM
+                - generic [aria-hidden] [ref=e500]: ↗
+        - generic [ref=e501]:
+          - generic [ref=e502]: Start A Growth Project
+          - heading "Your business has potential. Let's build the system to capture it." [level=2] [ref=e503]: Your business has potential.Let's build the system to capture it.
+          - paragraph [ref=e504]: Tell us where you are, where you want to go and what's currently standing in the way. We'll identify the opportunities, build the strategy and show you what it would take to get there.
+          - link "Start a project" [ref=e505] [cursor=pointer]:
+            - /url: /?service=0#contact
+  - contentinfo [ref=e506]:
+    - generic [ref=e507]:
+      - generic [ref=e508]:
+        - paragraph [ref=e509]:
+          - link "Pecunia Studios" [ref=e510] [cursor=pointer]:
+            - /url: /
+            - generic "Pecunia Studios" [ref=e511]:
+              - generic [aria-hidden] [ref=e512]: PECUNIA
+              - generic [aria-hidden] [ref=e514]: STUDIOS
+        - paragraph [ref=e515]: Strategy. Technology. Acquisition. Growth.
+      - navigation "Footer" [ref=e516]:
+        - list [ref=e517]:
+          - listitem [ref=e518]:
+            - link "Work" [ref=e519] [cursor=pointer]:
+              - /url: /#work
+          - listitem [ref=e520]:
+            - link "Services" [ref=e521] [cursor=pointer]:
+              - /url: /#services
+          - listitem [ref=e522]:
+            - link "Studio" [ref=e523] [cursor=pointer]:
+              - /url: /#studio
+          - listitem [ref=e524]:
+            - link "Contact" [ref=e525] [cursor=pointer]:
+              - /url: /#contact
+        - link "Start a project" [ref=e526] [cursor=pointer]:
+          - /url: /#contact
+    - paragraph [ref=e527]: © 2026 Pecunia Studios. Company registered in England & Wales.
