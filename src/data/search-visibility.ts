@@ -134,7 +134,7 @@ export const SEARCH_VISIBILITY_PAGE: {
   steps: readonly SearchVisibilityDetail[];
   faqs: readonly SearchVisibilityFaq[];
 } = {
-  name: "SEO & AI Search Visibility",
+  name: "Search Engine Optimisation",
   number: "04",
   description: "Help the right people discover your business.",
   body: [

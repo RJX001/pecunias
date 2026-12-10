@@ -3,13 +3,20 @@
 import { useEffect, useId, useRef, useState, type MouseEvent } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { NAV_CTA, NAV_LINKS } from "@/data/homepage-copy";
 import { BrandMark } from "@/components/BrandMark";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { jumpHomeToTop, markPendingHomeTop } from "./scroll-home";
 import styles from "./Header.module.css";
 
-const DESKTOP_QUERY = "(min-width: 960px)";
+const DESKTOP_QUERY = "(min-width: 761px)";
+
+const NAV_LINKS = [
+  { href: "/#work", label: "Work" },
+  { href: "/#services", label: "Services" },
+  { href: "/#studio", label: "Studio" },
+] as const;
+
+const CTA = { href: "/#contact", label: "Start a project" } as const;
 
 function isCurrent(pathname: string, href: string) {
   if (href.includes("#")) return false;
@@ -68,7 +75,7 @@ export function Header() {
   };
 
   return (
-    <header className={styles.header} data-site-header="">
+    <header className={`${styles.header} home-nav`} data-site-header="">
       <div className={styles.bar}>
         <Link
           href="/"
@@ -80,41 +87,45 @@ export function Header() {
           <BrandMark />
         </Link>
 
-        <nav className={styles.primary} aria-label="Primary">
-          <ul>
-            {NAV_LINKS.map((link) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  className={styles.navLink}
-                  aria-current={isCurrent(pathname, link.href) ? "page" : undefined}
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <div className={styles.cluster}>
+          <nav className={styles.primary} aria-label="Primary">
+            <ul>
+              {NAV_LINKS.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className={styles.navLink}
+                    aria-current={
+                      isCurrent(pathname, link.href) ? "page" : undefined
+                    }
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
-        <div className={styles.actions}>
-          <ThemeToggle />
-          <a href={NAV_CTA.href} className={`ps-button ${styles.cta}`}>
-            {NAV_CTA.label}
-          </a>
-          <button
-            ref={menuButtonRef}
-            type="button"
-            className={styles.menuButton}
-            aria-expanded={open}
-            aria-controls={menuId}
-            aria-label={open ? "Close menu" : "Open menu"}
-            onClick={() => setOpen((value) => !value)}
-          >
-            <span className={styles.menuLines} aria-hidden="true">
-              <span />
-              <span />
-            </span>
-          </button>
+          <div className={styles.actions}>
+            <ThemeToggle />
+            <a href={CTA.href} className={`ps-button ${styles.cta}`}>
+              {CTA.label}
+            </a>
+            <button
+              ref={menuButtonRef}
+              type="button"
+              className={styles.menuButton}
+              aria-expanded={open}
+              aria-controls={menuId}
+              aria-label={open ? "Close menu" : "Open menu"}
+              onClick={() => setOpen((value) => !value)}
+            >
+              <span className={styles.menuLines} aria-hidden="true">
+                <span />
+                <span />
+              </span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -130,7 +141,9 @@ export function Header() {
               <Link
                 href={link.href}
                 className={styles.mobileLink}
-                aria-current={isCurrent(pathname, link.href) ? "page" : undefined}
+                aria-current={
+                  isCurrent(pathname, link.href) ? "page" : undefined
+                }
                 onClick={closeMenu}
               >
                 {link.label}
@@ -139,8 +152,8 @@ export function Header() {
           ))}
         </ul>
         <div className={styles.mobileCta}>
-          <a href={NAV_CTA.href} className="ps-button" onClick={closeMenu}>
-            {NAV_CTA.label}
+          <a href={CTA.href} className="ps-button" onClick={closeMenu}>
+            {CTA.label}
           </a>
         </div>
       </nav>

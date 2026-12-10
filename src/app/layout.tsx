@@ -1,13 +1,38 @@
 import type { Metadata } from "next";
-import { Montserrat } from "next/font/google";
+import {
+  Fraunces,
+  IBM_Plex_Mono,
+  Montserrat,
+  Plus_Jakarta_Sans,
+} from "next/font/google";
 import { ThemeProvider, themeInitScript } from "@/components/theme/ThemeProvider";
 import "./globals.css";
 
-const montserrat = Montserrat({
+const logo = Montserrat({
   subsets: ["latin"],
   display: "swap",
-  weight: ["800"],
-  variable: "--font-montserrat",
+  weight: ["800", "900"],
+  variable: "--font-logo",
+});
+
+const sans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-sans",
+});
+
+const serif = Fraunces({
+  subsets: ["latin"],
+  display: "swap",
+  style: ["normal", "italic"],
+  variable: "--font-serif",
+});
+
+const mono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  display: "swap",
+  weight: ["400", "500"],
+  variable: "--font-mono",
 });
 
 const TITLE = "Website Design, Apps & Digital Marketing · Pecunia Studios";
@@ -40,16 +65,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       data-theme="light"
       suppressHydrationWarning
-      className={`${montserrat.variable} h-full`}
+      className={`${logo.variable} ${sans.variable} ${serif.variable} ${mono.variable} h-full`}
     >
       <head>
         <script
           dangerouslySetInnerHTML={{ __html: themeInitScript }}
         />
       </head>
-      <body
-        className={`${montserrat.className} min-h-full bg-bg font-sans text-fg antialiased`}
-      >
+      <body className="min-h-full bg-bg font-sans text-fg antialiased">
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>

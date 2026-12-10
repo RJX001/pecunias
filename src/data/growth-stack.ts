@@ -1,12 +1,12 @@
 /**
- * Growth Stack — six public services, in approved order.
+ * Six public services, in approved order. No public prices.
  *
- * Visible names come from docs/batch-2026-10-23-seo-six-services/.
- * seoTitle and seoDescription are for the lead's metadata pass.
- * Do not duplicate this copy into src/data/services.ts.
- *
- * Existing slugs stay in place, including ai-automation-crm.
- * epos-crm is the new Tailored EPOS & CRM Systems route.
+ * Visible names: Websites & Apps, Branding & Content,
+ * Advertising & Campaigns, Search Engine Optimisation,
+ * AI Engineering & Automation, EPOS & CRM.
+ * Slugs stay fixed, including ai-automation-crm and epos-crm.
+ * Do not duplicate this copy into src/data/services.ts, and do not
+ * render that older category catalogue on a public page.
  */
 
 import { SEARCH_VISIBILITY_PAGE } from "@/data/search-visibility";
@@ -82,9 +82,9 @@ export type GrowthSystem = {
   artLabel: string;
 };
 
-export const GROWTH_STACK_KICKER = "Our Services";
+export const GROWTH_STACK_KICKER = "Capabilities";
 
-export const GROWTH_STACK_HEADING = "Our Services — The Growth Stack";
+export const GROWTH_STACK_HEADING = "Our Services";
 
 export const GROWTH_STACK_INTRO =
   "Six services spanning websites and apps, branding and content, advertising, SEO, AI automation, and EPOS and CRM.";
@@ -99,11 +99,11 @@ export const growthStack: readonly GrowthSystem[] = [
   {
     slug: "digital-ecommerce",
     number: "01",
-    name: "Premium Website and App",
-    seoTitle: "Website Design & App Development · Pecunia Studios",
+    name: "Websites & Apps",
+    seoTitle: "Websites & Apps · Pecunia Studios",
     seoDescription:
       "Premium websites, e-commerce and apps for iOS, Android and Windows. Plan your design, development and integrations with Pecunia Studios.",
-    title: "01 — Premium Website and App",
+    title: "01 — Websites & Apps",
     description:
       "Premium websites, e-commerce and apps for iOS, Android and Windows.",
     body: [
@@ -131,7 +131,7 @@ export const growthStack: readonly GrowthSystem[] = [
       {
         before: "Logo design and brand guidelines are part of",
         href: "/services/organic-growth-content",
-        label: "Bespoke Branding & Creative Content",
+        label: "Branding & Content",
         after: ".",
       },
       {
@@ -177,19 +177,19 @@ export const growthStack: readonly GrowthSystem[] = [
     steps: [
       {
         title: "Discover and scope",
-        body: "Map the audience, goals, existing systems and the platforms in play: website, e-commerce, iOS, Android, Windows, or a web app. Agree what this project needs to include, and what it does not.",
+        body: "We map the audience, the goals and the systems already in place. Then we agree what the project includes, and what it does not.",
       },
       {
         title: "Design and prototype",
-        body: "Review the structure, visual direction and key journeys before the full build. For an app, that includes the main screens and the path through them.",
+        body: "We review the structure, the visual direction and the main journeys before the full build. For an app, that includes the key screens and the path through them.",
       },
       {
         title: "Build and connect",
-        body: "Develop the pages or app screens and the functionality that was agreed. Connect the services that are in scope, and test the main journeys on the relevant devices.",
+        body: "We build the pages or screens that were agreed, and connect the services in scope. The main journeys are then tested on the devices that matter.",
       },
       {
         title: "Launch and hand over",
-        body: "Check the release we are responsible for, explain how to manage it and agree any further support. If an app needs a store listing, submission follows that platform's process. Approval is the platform's decision.",
+        body: "We check the release we are responsible for, explain how to manage it, and agree any further support. Where an app needs a store listing, approval stays with that platform.",
       },
     ],
     faqs: [
@@ -214,11 +214,11 @@ export const growthStack: readonly GrowthSystem[] = [
       {
         question: "Do you design the logo as part of the website?",
         answer: [
-          "No. Logos, visual identity and brand guidelines belong with Bespoke Branding & Creative Content. A website or app can use an identity you already have, or the two services can be scoped together. Logos are not the main offer of this service.",
+          "No. Logos, visual identity and brand guidelines belong with Branding & Content. A website or app can use an identity you already have, or the two services can be scoped together. Logos are not the main offer of this service.",
         ],
         link: {
           href: "/services/organic-growth-content",
-          label: "Bespoke Branding & Creative Content",
+          label: "Branding & Content",
         },
       },
       {
@@ -232,11 +232,11 @@ export const growthStack: readonly GrowthSystem[] = [
   {
     slug: "organic-growth-content",
     number: "02",
-    name: "Bespoke Branding & Creative Content",
-    seoTitle: "Branding, Logo Design & Content · Pecunia Studios",
+    name: "Branding & Content",
+    seoTitle: "Branding & Content · Pecunia Studios",
     seoDescription:
       "Build a consistent identity with logo design, brand guidelines, website copy and social content shaped around your audience.",
-    title: "02 — Bespoke Branding & Creative Content",
+    title: "02 — Branding & Content",
     description:
       "Logos, visual identity, brand guidelines and creative content.",
     body: [
@@ -261,13 +261,13 @@ export const growthStack: readonly GrowthSystem[] = [
       {
         before: "Design and development of the website or app sits with",
         href: "/services/digital-ecommerce",
-        label: "Premium Website and App",
+        label: "Websites & Apps",
         after: ".",
       },
       {
         before: "Search work is covered separately under",
         href: "/services/search-visibility",
-        label: "SEO & AI Search Visibility",
+        label: "Search Engine Optimisation",
         after: ".",
       },
     ],
@@ -369,11 +369,11 @@ export const growthStack: readonly GrowthSystem[] = [
   {
     slug: "paid-growth",
     number: "03",
-    name: "Strategic Advertising & Campaigns",
-    seoTitle: "Paid Advertising & Campaign Management · Pecunia Studios",
+    name: "Advertising & Campaigns",
+    seoTitle: "Advertising & Campaigns · Pecunia Studios",
     seoDescription:
       "Plan and improve Google, Meta and TikTok advertising with campaign creative, landing pages, tracking and ongoing optimisation.",
-    title: "03 — Strategic Advertising & Campaigns",
+    title: "03 — Advertising & Campaigns",
     description: "Google, Meta and TikTok advertising, with a defined scope.",
     body: [
       "We plan, launch and refine advertising on Google, Meta and TikTok. The work can cover campaign structure, creative, landing pages, tracking and optimisation for an objective agreed before spend starts.",
@@ -492,7 +492,7 @@ export const growthStack: readonly GrowthSystem[] = [
     slug: "search-visibility",
     number: SEARCH_VISIBILITY_PAGE.number,
     name: SEARCH_VISIBILITY_PAGE.name,
-    seoTitle: "SEO & AI Search Visibility · Pecunia Studios",
+    seoTitle: "Search Engine Optimisation · Pecunia Studios",
     seoDescription:
       "Technical, local and on-page SEO, e-commerce optimisation and clear content that helps people and search systems understand your business.",
     title: `${SEARCH_VISIBILITY_PAGE.number} — ${SEARCH_VISIBILITY_PAGE.name}`,
@@ -508,7 +508,7 @@ export const growthStack: readonly GrowthSystem[] = [
         before:
           "Paid advertising on Google, Meta and TikTok is a separate service:",
         href: "/services/paid-growth",
-        label: "Strategic Advertising & Campaigns",
+        label: "Advertising & Campaigns",
         after: ".",
       },
     ],
@@ -520,11 +520,11 @@ export const growthStack: readonly GrowthSystem[] = [
   {
     slug: "ai-automation-crm",
     number: "05",
-    name: "Intelligent AI & Business Automation",
-    seoTitle: "AI Integration & Business Automation · Pecunia Studios",
+    name: "AI Engineering & Automation",
+    seoTitle: "AI Engineering & Automation · Pecunia Studios",
     seoDescription:
       "Connect tools and reduce repeated work with practical AI integrations, workflow automation and dashboards built around your operations.",
-    title: "05 — Intelligent AI & Business Automation",
+    title: "05 — AI Engineering & Automation",
     description:
       "AI integrations, workflow automation, data connections and dashboards.",
     body: [
@@ -550,7 +550,7 @@ export const growthStack: readonly GrowthSystem[] = [
         before:
           "Customer records, sales pipelines and EPOS setup are explained on",
         href: "/services/epos-crm",
-        label: "Tailored EPOS & CRM Systems",
+        label: "EPOS & CRM",
         after: ".",
       },
     ],
@@ -644,7 +644,7 @@ export const growthStack: readonly GrowthSystem[] = [
         ],
         link: {
           href: "/services/epos-crm",
-          label: "Tailored EPOS & CRM Systems",
+          label: "EPOS & CRM",
         },
       },
     ],
@@ -652,11 +652,11 @@ export const growthStack: readonly GrowthSystem[] = [
   {
     slug: "epos-crm",
     number: "06",
-    name: "Tailored EPOS & CRM Systems",
-    seoTitle: "EPOS & CRM Systems · Pecunia Studios",
+    name: "EPOS & CRM",
+    seoTitle: "EPOS & CRM · Pecunia Studios",
     seoDescription:
       "Plan EPOS and CRM systems around your sales, customers and daily operations. Discuss your requirements and the right setup for your business.",
-    title: "06 — Tailored EPOS & CRM Systems",
+    title: "06 — EPOS & CRM",
     description: "EPOS and CRM setup agreed from your requirements.",
     body: [
       "EPOS means electronic point of sale: the system that records a sale. CRM means the customer relationship records that sit around those sales and enquiries. We plan both from how your business actually works, then carry out the setup and customisation we have agreed with you.",
@@ -682,7 +682,7 @@ export const growthStack: readonly GrowthSystem[] = [
         before:
           "AI integrations and workflow automation outside the agreed EPOS or CRM setup are covered under",
         href: "/services/ai-automation-crm",
-        label: "Intelligent AI & Business Automation",
+        label: "AI Engineering & Automation",
         after: ".",
       },
     ],
@@ -796,6 +796,11 @@ export function getServiceFaqs(system: GrowthSystem): readonly GrowthFaq[] {
 
 export function getGrowthSystem(slug: string): GrowthSystem | undefined {
   return growthStack.find((system) => system.slug === slug);
+}
+
+/** Enquiry deep link. Index 0 is Websites & Apps; index 5 is EPOS & CRM. */
+export function serviceEnquiryHref(index: number) {
+  return `/?service=${index}#contact`;
 }
 
 export function servicePath(slug: GrowthSystemSlug) {

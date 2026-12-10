@@ -7,7 +7,7 @@ import {
 } from "@/lib/contact-schema";
 import { checkRateLimit } from "@/lib/rate-limit";
 
-const DEFAULT_TO = "hello@pecuniastudios.com";
+const DEFAULT_TO = "info@pecuniastudios.co.uk";
 const DEFAULT_FROM = "PecuniaStudios <hello@pecuniastudios.com>";
 
 function clientIp(request: NextRequest): string {
@@ -72,19 +72,17 @@ async function sendResendEmail(lead: ContactPayload) {
   const from = process.env.CONTACT_FROM_EMAIL?.trim() || DEFAULT_FROM;
 
   const text = [
-    "New account application",
+    "New scoped enquiry",
     "",
     `Name: ${asPlainText(lead.name)}`,
-    `Business name: ${asPlainText(lead.businessName) || "—"}`,
     `Email: ${asPlainText(lead.email)}`,
-    `Phone: ${asPlainText(lead.mobile) || "—"}`,
-    `What do you need: ${lead.service}`,
+    `Business: ${asPlainText(lead.businessName) || "—"}`,
+    `Service: ${asPlainText(lead.service)}`,
+    `Mobile: ${asPlainText(lead.mobile) || "—"}`,
+    `Social links: ${asPlainText(lead.socialLinks) || "—"}`,
     "",
-    "Tell us more:",
+    "Details:",
     asPlainText(lead.details) || "—",
-    "",
-    "Website or Instagram:",
-    asPlainText(lead.socialLinks) || "—",
   ].join("\n");
 
   const response = await fetch("https://api.resend.com/emails", {
@@ -96,7 +94,7 @@ async function sendResendEmail(lead: ContactPayload) {
     body: JSON.stringify({
       from,
       to: [to],
-      subject: "New quote request",
+      subject: "New scoped enquiry",
       text,
     }),
   });

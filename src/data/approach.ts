@@ -1,7 +1,6 @@
 /**
- * Approved Pecunia Approach stages from
- * PecuniaStudios-Cursor-4-SubAgent-Implementation.md §11.
- * UK spelling retained (Strategise, Optimise).
+ * Public studio process. Service pages that import these stages
+ * share the same four steps. UK spelling throughout.
  */
 
 export type ApproachStage = {
@@ -17,52 +16,35 @@ export const APPROACH_SUPPORT =
   "Anyone can launch a campaign. Anyone can build a website. Anyone can generate content. The difference is whether those things actually contribute to growth. Our process starts with the commercial objective and works backwards.";
 
 export const APPROACH_RAIL = [
-  "Diagnose",
-  "Strategise",
-  "Build",
-  "Launch",
-  "Optimise",
-  "Scale",
+  "Audit & Architecture",
+  "Design & Prototyping",
+  "Engineering & Integration",
+  "Launch & Growth Loops",
 ] as const;
 
 export const approachStages: readonly ApproachStage[] = [
   {
-    title: "01 — Diagnose",
+    title: "01 Audit & Architecture",
     body: [
-      "We analyse the business, market, offer, customer journey, competitors and existing performance. We identify what's working. More importantly, we identify what's leaking.",
+      "We review the business, the offer, the customer journey and the systems already in place. We then set out how the website, campaigns and tools should fit together.",
     ],
   },
   {
-    title: "02 — Strategise",
+    title: "02 Design & Prototyping",
     body: [
-      "We establish the growth model. Who are we trying to acquire? Which channels should reach them? What should they see? Where should they land? What happens next? What needs to be true for acquisition to be profitable?",
-      "Every decision starts with the numbers.",
+      "We develop the brand, content and interface as a prototype you can review before anything is engineered. The prototype makes the visitor path clear.",
     ],
   },
   {
-    title: "03 — Build",
+    title: "03 Engineering & Integration",
     body: [
-      "We build the infrastructure required to execute the strategy. Websites. Landing pages. Funnels. CRM systems. Automations. Tracking. Creative. Campaigns. E-commerce systems.",
-      "Everything has a role. Everything connects back to the objective.",
+      "We engineer the websites and apps, and connect them with tracking, automations and the tools the business already uses. Each part is built for a role in the plan.",
     ],
   },
   {
-    title: "04 — Launch",
+    title: "04 Launch & Growth Loops",
     body: [
-      "Strategy means nothing until it meets the market. We launch. We measure. We collect real-world data. Then we use that data to understand what the market actually responds to.",
-    ],
-  },
-  {
-    title: "05 — Optimise",
-    body: [
-      "Launching is the beginning, not the finish line. We continuously analyse acquisition, conversion and customer behaviour. Creative gets tested. Offers get refined. Landing pages get improved. Campaigns get restructured. Budgets move towards what performs.",
-    ],
-  },
-  {
-    title: "06 — Scale",
-    body: [
-      "Once we identify what works, we build on it. More qualified traffic. More efficient acquisition. More conversions. More automation. More capacity.",
-      "The objective isn't to make something work once. It's to build something that can scale.",
+      "We launch the work, see how people use it, and refine it from that evidence. The review continues after launch.",
     ],
   },
 ];

@@ -1,9 +1,33 @@
 /*
- * Service routes — approved-design.html `.psd-site` template (final cascade).
- * Prototype tokens map onto the site theme: bg → --bg, surface → --bg-raised,
- * ink → --fg, muted → --fg-dim, line → --line, green → --green.
- * Small green text uses --green-text (#23FA6C on white is ~2.2:1).
+ * Service routes. Colours are scoped on .shell because the site-wide
+ * --paper / --ink pair is still inverted in globals.css.
+ * Light surfaces, dark text. Dark text on the green enquiry button.
  */
+
+.shell {
+  --paper: #f7f6f2;
+  --surface: #ffffff;
+  --ink: #141916;
+  --ink-muted: #4b5750;
+  --accent: #008753;
+  --accent-bright: #00c978;
+  --accent-tint: #dfece3;
+  --rule: rgba(20, 25, 22, 0.14);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans), "Plus Jakarta Sans", sans-serif;
+}
+
+:global(html[data-theme="dark"]) .shell {
+  --paper: #0e1412;
+  --surface: #18231f;
+  --ink: #f2f6f3;
+  --ink-muted: #9eb0a6;
+  --accent: #00c978;
+  --accent-bright: #00c978;
+  --accent-tint: rgba(0, 201, 120, 0.14);
+  --rule: rgba(242, 246, 243, 0.12);
+}
 
 .page {
   padding: 0 6% 65px;
@@ -61,10 +85,10 @@
 }
 
 .serviceNav a[aria-current="page"] {
-  border-color: #23FA6C55;
-  background: #23FA6C14;
-  color: var(--green-text);
-  font-weight: 800;
+  border-color: var(--accent);
+  background: var(--accent-tint);
+  color: var(--ink);
+  font-weight: 700;
 }
 
 .serviceNav a:focus-visible {
@@ -107,32 +131,35 @@
 .eyebrow {
   display: block;
   margin: 0 0 18px;
-  color: var(--fg-dim);
-  font-size: 10px;
+  color: var(--accent);
+  font-family: var(--font-mono), "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 500;
   line-height: 1.5;
-  letter-spacing: 2px;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 
 .title {
   margin: 0 0 24px;
-  color: #23FA6C;
+  color: var(--ink);
   font-size: clamp(34px, 4.8vw, 54px);
   letter-spacing: -1.9px;
 }
 
 .strap {
-  color: var(--fg);
+  color: var(--ink);
   font-size: 20px;
-  font-weight: 800;
+  font-weight: 650;
   line-height: 1.4;
   letter-spacing: -0.5px;
 }
 
 .body {
-  color: var(--fg-dim);
-  font-size: 13px;
-  line-height: 1.9;
+  color: var(--ink-muted);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.65;
 }
 
 .pill {
@@ -148,6 +175,49 @@
   align-items: center;
   padding-bottom: 70px;
   border-bottom: 1px solid var(--line);
+}
+
+.heroPlain {
+  grid-template-columns: minmax(0, 760px);
+  padding-bottom: 36px;
+  border-bottom: 0;
+}
+
+.workPreview {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  padding: 8px 0 56px;
+  border-bottom: 1px solid var(--line);
+}
+
+.workCard h2 {
+  margin: 16px 0 8px;
+  color: var(--ink, #141916);
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.workCard p {
+  margin: 0 0 12px;
+  color: var(--ink-muted, #4b5750);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.workCard a {
+  color: var(--accent, #008753);
+  font-weight: 700;
+}
+
+.workShot {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule, rgba(20, 25, 22, 0.14));
+  border-radius: 16px;
 }
 
 .heroCopy {
@@ -181,9 +251,9 @@
   height: 350px;
   overflow: hidden;
   isolation: isolate;
-  border: 1px solid #ffffff12;
+  border: 1px solid var(--rule);
   border-radius: 20px;
-  background: #151813;
+  background: var(--surface);
   animation: psd-enter 0.8s both;
 }
 
@@ -192,12 +262,7 @@
 }
 
 .art::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: linear-gradient(180deg, #18141000 65%, #181410b3 100%);
-  pointer-events: none;
+  content: none;
 }
 
 .artCaption {
@@ -206,12 +271,13 @@
   bottom: 15px;
   left: 20px;
   z-index: 2;
-  color: #fff;
-  font-size: 9px;
+  color: #141916;
+  font-size: 11px;
+  font-weight: 650;
   line-height: 1.4;
-  letter-spacing: 1px;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  text-shadow: 0 1px 8px #000;
+  background: rgba(247, 246, 242, 0.92);
 }
 
 .artSearch {
@@ -232,7 +298,7 @@
   gap: 16px;
   height: 100%;
   padding: 28px;
-  color: var(--green);
+  color: var(--accent);
 }
 
 .searchHero span {
@@ -242,7 +308,7 @@
 }
 
 .searchHero strong {
-  color: #181410;
+  color: #141916;
   font-size: clamp(28px, 3vw, 40px);
   line-height: 1.15;
   letter-spacing: -0.7px;
@@ -251,7 +317,7 @@
 .searchHero p {
   margin: 0;
   padding-top: 14px;
-  border-top: 1px solid #23FA6C40;
+  border-top: 1px solid rgba(0, 135, 83, 0.28);
   font-size: 11px;
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -286,14 +352,16 @@
 
 .sectionLabel > span {
   flex: none;
-  color: var(--green-text);
-  font-size: 10px;
-  letter-spacing: 1px;
+  color: var(--accent);
+  font-family: var(--font-mono), "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
 }
 
 .sectionLabel h2 {
   max-width: 650px;
-  color: #23FA6C;
+  color: var(--ink);
   font-size: 23px;
   letter-spacing: -0.6px;
 }
@@ -314,9 +382,9 @@
   gap: 10px;
   min-height: 100px;
   padding: 23px 20px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--rule);
   border-radius: 10px;
-  background: var(--bg-raised);
+  background: var(--surface);
 }
 
 .deliverableTitle {
@@ -327,24 +395,27 @@
 
 .deliverableTitle > span {
   flex: none;
-  color: var(--green-text);
-  font-size: 10px;
-  line-height: 1.9;
+  color: var(--accent);
+  font-family: var(--font-mono), "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.6;
 }
 
 .deliverableTitle > strong {
   min-width: 0;
-  color: var(--fg);
-  font-size: 13px;
-  font-weight: 800;
-  line-height: 1.6;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.45;
 }
 
 .deliverables li > p {
   margin: 0;
-  color: var(--fg-dim);
-  font-size: 12px;
-  line-height: 1.75;
+  color: var(--ink-muted);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.6;
 }
 
 .impactLine {
@@ -397,15 +468,16 @@
 
 .benefits h3 {
   margin: 0;
-  color: var(--fg);
-  font-size: 14px;
+  color: var(--ink);
+  font-size: 16px;
 }
 
 .benefits p {
   margin: 12px 0 0;
-  color: var(--fg-dim);
-  font-size: 13px;
-  line-height: 1.75;
+  color: var(--ink-muted);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.6;
 }
 
 .whyCompact {
@@ -468,41 +540,46 @@
 
 .process {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px 48px;
   align-items: start;
   margin: 28px 0 0;
   padding: 0;
   list-style: none;
 }
 
-.process details {
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--bg-raised);
+.step {
+  margin: 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule, rgba(20, 25, 22, 0.14));
 }
 
-.process summary {
-  padding: 20px;
-  border-radius: 10px;
-  color: var(--fg);
+.stepNumber {
+  display: block;
+  color: var(--accent, #008753);
+  font-family: var(--font-mono), "IBM Plex Mono", ui-monospace, monospace;
   font-size: 13px;
-  font-weight: 800;
-  line-height: 1.5;
-  cursor: pointer;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  line-height: 1;
 }
 
-.process details p {
-  margin: 0 0 12px;
-  padding: 0 20px;
-  color: var(--fg-dim);
-  font-size: 12px;
-  line-height: 1.9;
+.step h3 {
+  margin: 10px 0 12px;
+  color: var(--ink, #141916);
+  font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
 }
 
-.process details p:last-child {
-  margin-bottom: 0;
-  padding-bottom: 20px;
+.step p {
+  margin: 0;
+  max-width: 46ch;
+  color: var(--ink-muted, #4b5750);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.55;
 }
 
 .faq details {
@@ -511,19 +588,20 @@
 
 .faq summary {
   padding: 20px 0;
-  color: var(--fg);
-  font-size: 13px;
-  font-weight: 800;
-  line-height: 1.5;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.45;
   cursor: pointer;
 }
 
 .faq details p {
   max-width: 780px;
   margin: 0 0 16px;
-  color: var(--fg-dim);
-  font-size: 13px;
-  line-height: 1.75;
+  color: var(--ink-muted);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.6;
 }
 
 .faq details p:first-of-type {
@@ -569,15 +647,40 @@
 .enquiry {
   margin-top: 55px;
   padding: 65px 7%;
-  border: 1px solid var(--line);
+  border: 1px solid var(--rule);
   border-radius: 18px;
-  background: var(--bg-raised);
+  background: var(--surface);
   text-align: center;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: var(--accent-bright);
+  color: #141916;
+  font-size: 0.95rem;
+  font-weight: 650;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.cta:hover {
+  background: #00d98a;
+  color: #141916;
+}
+
+.cta:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
 }
 
 .enquiry h2 {
   margin: 0 0 24px;
-  color: #23FA6C;
+  color: var(--ink);
   font-size: clamp(26px, 3.5vw, 38px);
   letter-spacing: -1px;
 }
@@ -585,9 +688,10 @@
 .enquiry p {
   max-width: 650px;
   margin: 0 auto 30px;
-  color: var(--fg-dim);
-  font-size: 13px;
-  line-height: 1.75;
+  color: var(--ink-muted);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.6;
 }
 
 /* Index (.psd-index) */
@@ -601,48 +705,61 @@
 }
 
 .indexList {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 15px;
-  margin: 45px 0 0;
+  margin: 36px 0 0;
   padding: 0;
   list-style: none;
+  border-top: 1px solid var(--rule);
 }
 
 .indexList a {
-  display: block;
-  height: 100%;
-  padding: 35px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--bg-raised);
-  transition: border-color 180ms var(--ease);
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  gap: 8px 18px;
+  align-items: center;
+  padding: 22px 8px;
+  border-bottom: 1px solid var(--rule);
+  color: inherit;
+  text-decoration: none;
 }
 
 .indexList a:hover {
-  border-color: var(--green);
+  background: var(--accent-tint);
 }
 
-.indexList span {
-  color: var(--green-text);
-  font-size: 11px;
+.indexList a:hover h2 {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.indexNumber {
+  color: var(--accent);
+  font-family: var(--font-mono), "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.indexCopy {
+  min-width: 0;
 }
 
 .indexList h2 {
-  margin: 16px 0;
-  color: #23FA6C;
-  font-size: 26px;
-  letter-spacing: -0.7px;
+  margin: 0 0 6px;
+  color: var(--ink);
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  letter-spacing: -0.03em;
 }
 
 .indexList p {
   margin: 0;
-  color: var(--fg-dim);
-  font-size: 13px;
+  color: var(--ink-muted);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.45;
 }
 
 @media (max-width: 700px) {
-  .hero {
+  .hero,
+  .workPreview {
     grid-template-columns: 1fr;
     gap: 30px;
     padding-bottom: 40px;
@@ -691,16 +808,11 @@
   .enquiry {
     padding: 40px 6%;
   }
-
-  .indexList a {
-    padding: 28px;
-  }
 }
 
 @media (max-width: 390px) {
   .deliverables,
-  .process,
-  .indexList {
+  .process {
     grid-template-columns: 1fr;
   }
 

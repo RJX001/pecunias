@@ -1,12 +1,16 @@
 import { z } from "zod";
 
+/**
+ * `?service=0..5` selects the first six labels, in this order.
+ * "Not sure yet" stays available and is not an indexed query value.
+ */
 export const SERVICE_OPTIONS = [
-  "Premium Website and App",
-  "Bespoke Branding & Creative Content",
-  "Strategic Advertising & Campaigns",
-  "SEO & AI Search Visibility",
-  "Intelligent AI & Business Automation",
-  "Tailored EPOS & CRM Systems",
+  "Websites & Apps",
+  "Branding & Content",
+  "Advertising & Campaigns",
+  "Search Engine Optimisation",
+  "AI Engineering & Automation",
+  "EPOS & CRM",
   "Not sure yet",
 ] as const;
 
@@ -14,24 +18,29 @@ type ServiceOption = (typeof SERVICE_OPTIONS)[number];
 
 /** Older enquiry labels, rewritten to the current option before enum validation. */
 const LEGACY_SERVICE_LABELS: Record<string, ServiceOption> = {
-  "Premium Website Design": "Premium Website and App",
-  "Premium Websites & Apps": "Premium Website and App",
-  "Website & App Design": "Premium Website and App",
-  "Website Development": "Premium Website and App",
-  "Marketplace & Store Setup": "Premium Website and App",
-  "Organic Growth & Content": "Bespoke Branding & Creative Content",
-  "Branding & Content Creation": "Bespoke Branding & Creative Content",
-  "Creative Services": "Bespoke Branding & Creative Content",
-  "Paid Growth": "Strategic Advertising & Campaigns",
-  "Paid Advertising & Campaigns": "Strategic Advertising & Campaigns",
-  "Paid Advertising": "Strategic Advertising & Campaigns",
-  "Digital Marketing": "Strategic Advertising & Campaigns",
-  "Search Visibility & SEO": "SEO & AI Search Visibility",
-  "SEO & AI Search Visibility": "SEO & AI Search Visibility",
-  "AI, Automation & CRM": "Intelligent AI & Business Automation",
-  "AI & Business Automation": "Intelligent AI & Business Automation",
-  "App Development": "Intelligent AI & Business Automation",
-  "EPOS & CRM Systems": "Tailored EPOS & CRM Systems",
+  "Premium Website and App": "Websites & Apps",
+  "Premium Website Design": "Websites & Apps",
+  "Premium Websites & Apps": "Websites & Apps",
+  "Website & App Design": "Websites & Apps",
+  "Website Development": "Websites & Apps",
+  "Marketplace & Store Setup": "Websites & Apps",
+  "Bespoke Branding & Creative Content": "Branding & Content",
+  "Organic Growth & Content": "Branding & Content",
+  "Branding & Content Creation": "Branding & Content",
+  "Creative Services": "Branding & Content",
+  "Strategic Advertising & Campaigns": "Advertising & Campaigns",
+  "Paid Growth": "Advertising & Campaigns",
+  "Paid Advertising & Campaigns": "Advertising & Campaigns",
+  "Paid Advertising": "Advertising & Campaigns",
+  "Digital Marketing": "Advertising & Campaigns",
+  "SEO & AI Search Visibility": "Search Engine Optimisation",
+  "Search Visibility & SEO": "Search Engine Optimisation",
+  "Intelligent AI & Business Automation": "AI Engineering & Automation",
+  "AI, Automation & CRM": "AI Engineering & Automation",
+  "AI & Business Automation": "AI Engineering & Automation",
+  "App Development": "AI Engineering & Automation",
+  "Tailored EPOS & CRM Systems": "EPOS & CRM",
+  "EPOS & CRM Systems": "EPOS & CRM",
   "Not sure yet": "Not sure yet",
 };
 

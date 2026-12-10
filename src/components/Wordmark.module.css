@@ -1,8 +1,7 @@
 /*
  * Homepage wordmark plus the Create / Discover / Convert / Connect flow.
- * PECUNIA and STUDIOS share Montserrat 800 and the header's tight tracking.
- * Width is Montserrat ExtraBold advances for both words (8.982em) plus the
- * dot and gaps, capped so the line fills the row without clipping.
+ * PECUNIA and STUDIOS share the official lockup: Montserrat 900,
+ * letter-spacing -0.03em, and a #2BD96B circle (no period, no middot).
  */
 .frame {
   container-type: inline-size;
@@ -32,9 +31,17 @@
   margin: 0;
   padding: 0;
   overflow: visible;
+  color: #141916;
+  font-family: var(--font-logo), Montserrat, sans-serif;
   font-size: var(--wm-size);
+  font-weight: 900;
+  letter-spacing: -0.03em;
   line-height: 1;
   white-space: nowrap;
+}
+
+:global([data-theme="dark"]) .wordmark {
+  color: #ffffff;
 }
 
 .dot {
@@ -43,7 +50,7 @@
   width: 0.36em;
   height: 0.36em;
   border-radius: 50%;
-  background: var(--green);
+  background: var(--logo-dot, #2BD96B);
 }
 
 .word {
@@ -68,13 +75,13 @@
   background-size: cover;
   -webkit-background-clip: text;
   background-clip: text;
-  color: var(--fg);
+  color: inherit;
   -webkit-text-fill-color: currentColor;
   font-family: inherit;
   font-size: 1em;
-  font-weight: 800;
+  font-weight: 900;
   line-height: 1;
-  letter-spacing: normal;
+  letter-spacing: -0.03em;
   cursor: pointer;
   transition:
     transform 0.5s,
@@ -219,7 +226,7 @@
   .letter:hover,
   .letter:focus-visible,
   .letter[data-pinned] {
-    color: var(--fg);
+    color: inherit;
     -webkit-text-fill-color: currentColor;
     transform: none;
     transition: none;

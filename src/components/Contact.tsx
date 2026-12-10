@@ -1,6 +1,13 @@
 "use client";
 
-import { FormEvent, useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  FormEvent,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+} from "react";
 import { FINAL_CTA } from "@/data/homepage-copy";
 import { SERVICE_OPTIONS } from "@/lib/contact-schema";
 import { Magnetic } from "./Magnetic";
@@ -13,26 +20,33 @@ type ContactFormState = {
   name: string;
   businessName: string;
   email: string;
-  mobile: string;
   service: string;
   details: string;
-  socialLinks: string;
 };
 
 const EMPTY_FORM: ContactFormState = {
   name: "",
   businessName: "",
   email: "",
-  mobile: "",
   service: "",
   details: "",
-  socialLinks: "",
 };
 
-const FINAL_CTA_SPLIT = FINAL_CTA.headline.indexOf(". ");
-const FINAL_CTA_INK = FINAL_CTA.headline.slice(0, FINAL_CTA_SPLIT + 1);
-const FINAL_CTA_GREEN = FINAL_CTA.headline.slice(FINAL_CTA_SPLIT + 2);
-const FORM_PROMPT = "Start A Growth Project";
+function serviceFromQuery(param: string | null): string {
+  if (param === null || !/^[0-5]$/.test(param)) return "";
+  const option = SERVICE_OPTIONS[Number(param)];
+  if (!option || option === "Not sure yet") return "";
+  return option;
+}
+
+function subscribeToLocation(onChange: () => void) {
+  window.addEventListener("popstate", onChange);
+  return () => window.removeEventListener("popstate", onChange);
+}
+
+function queriedServiceSnapshot() {
+  return serviceFromQuery(new URLSearchParams(window.location.search).get("service"));
+}
 
 function Field({
   id,
@@ -54,10 +68,17 @@ function Field({
 }
 
 export function Contact() {
+  const queriedService = useSyncExternalStore(
+    subscribeToLocation,
+    queriedServiceSnapshot,
+    () => "",
+  );
   const [form, setForm] = useState(EMPTY_FORM);
+  const [serviceTouched, setServiceTouched] = useState(false);
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
   const successRef = useRef<HTMLDivElement>(null);
+  const service = serviceTouched ? form.service : queriedService;
 
   useEffect(() => {
     if (status === "success") successRef.current?.focus();
@@ -78,10 +99,8 @@ export function Contact() {
           name: form.name,
           businessName: form.businessName,
           email: form.email,
-          mobile: form.mobile,
-          service: form.service,
+          service,
           details: form.details,
-          socialLinks: form.socialLinks,
         }),
       });
 
@@ -102,6 +121,7 @@ export function Contact() {
 
       setStatus("success");
       setForm(EMPTY_FORM);
+      setServiceTouched(true);
       setMessage("Request received. We'll come back with a scoped proposal.");
     } catch {
       setStatus("error");
@@ -112,23 +132,19 @@ export function Contact() {
   const submitting = status === "submitting";
 
   return (
-    <section id="contact" className="section-pad">
-      <div className="mx-auto grid max-w-[var(--maxw)] gap-14 lg:grid-cols-[1fr_0.9fr] lg:items-start">
-        <header>
-          <h2 className="display max-w-[16ch] text-[clamp(34px,5vw,58px)]">
-            {FINAL_CTA_INK}{" "}
-            <span className="text-green">{FINAL_CTA_GREEN}</span>
+    <section id="contact" className={styles.section} aria-labelledby="contact-heading">
+      <div className={styles.inner}>
+        <div className={styles.copy}>
+          <h2 id="contact-heading" className={styles.headline}>
+            {FINAL_CTA.headline}
           </h2>
-          <p className="support">{FINAL_CTA.support}</p>
+          <p className={styles.support}>{FINAL_CTA.support}</p>
           <Testimonials />
-        </header>
+        </div>
 
-        <div className="grid min-w-0 gap-5">
-          <p
-            id="contact-form-title"
-            className="m-0 text-center text-[20px] font-extrabold tracking-[-0.02em] text-green md:text-[22px]"
-          >
-            {FORM_PROMPT}
+        <div className={styles.enquiry}>
+          <p id="contact-form-title" className={styles.formTitle}>
+            Scoped enquiry
           </p>
           {status === "success" ? (
             <div
@@ -148,119 +164,73 @@ export function Contact() {
               aria-labelledby="contact-form-title"
               aria-describedby={status === "error" ? "contact-error" : undefined}
             >
-              <div className={styles.row}>
-                <Field id="contact-name" label="Your name">
-                  <input
-                    id="contact-name"
-                    className={styles.control}
-                    name="name"
-                    type="text"
-                    autoComplete="name"
-                    required
-                    maxLength={120}
-                    placeholder="Alex Johnson"
-                    disabled={submitting}
-                    value={form.name}
-                    onChange={(event) =>
-                      setForm((current) => ({
-                        ...current,
-                        name: event.target.value,
-                      }))
-                    }
-                  />
-                </Field>
-                <Field id="contact-business" label="Business name">
-                  <input
-                    id="contact-business"
-                    className={styles.control}
-                    name="businessName"
-                    type="text"
-                    autoComplete="organization"
-                    maxLength={160}
-                    placeholder="Your Brand Ltd"
-                    disabled={submitting}
-                    value={form.businessName}
-                    onChange={(event) =>
-                      setForm((current) => ({
-                        ...current,
-                        businessName: event.target.value,
-                      }))
-                    }
-                  />
-                </Field>
-              </div>
-
-              <div className={styles.row}>
-                <Field id="contact-email" label="Email">
-                  <input
-                    id="contact-email"
-                    className={styles.control}
-                    name="email"
-                    type="email"
-                    inputMode="email"
-                    autoComplete="email"
-                    autoCapitalize="none"
-                    autoCorrect="off"
-                    spellCheck={false}
-                    required
-                    maxLength={254}
-                    placeholder="hello@yourbrand.com"
-                    disabled={submitting}
-                    value={form.email}
-                    onChange={(event) =>
-                      setForm((current) => ({
-                        ...current,
-                        email: event.target.value,
-                      }))
-                    }
-                  />
-                </Field>
-                <Field id="contact-phone" label="Phone">
-                  <input
-                    id="contact-phone"
-                    className={styles.control}
-                    name="mobile"
-                    type="tel"
-                    inputMode="tel"
-                    autoComplete="tel"
-                    maxLength={40}
-                    placeholder="+44 7000 000000"
-                    disabled={submitting}
-                    value={form.mobile}
-                    onChange={(event) =>
-                      setForm((current) => ({
-                        ...current,
-                        mobile: event.target.value,
-                      }))
-                    }
-                  />
-                </Field>
-              </div>
-
-              <Field id="contact-social" label="Website or Instagram">
+              <Field id="contact-name" label="Name">
                 <input
-                  id="contact-social"
+                  id="contact-name"
                   className={styles.control}
-                  name="socialLinks"
+                  name="name"
                   type="text"
-                  inputMode="url"
-                  autoCapitalize="none"
-                  autoCorrect="off"
-                  spellCheck={false}
-                  maxLength={2000}
-                  placeholder="yoursite.com or @handle"
+                  autoComplete="name"
+                  required
+                  maxLength={120}
+                  placeholder="Your name"
                   disabled={submitting}
-                  value={form.socialLinks}
+                  value={form.name}
                   onChange={(event) =>
                     setForm((current) => ({
                       ...current,
-                      socialLinks: event.target.value,
+                      name: event.target.value,
                     }))
                   }
                 />
               </Field>
 
-              <Field id="contact-service" label="What do you need?">
+              <Field id="contact-email" label="Email">
+                <input
+                  id="contact-email"
+                  className={styles.control}
+                  name="email"
+                  type="email"
+                  inputMode="email"
+                  autoComplete="email"
+                  autoCapitalize="none"
+                  autoCorrect="off"
+                  spellCheck={false}
+                  required
+                  maxLength={254}
+                  placeholder="you@business.co.uk"
+                  disabled={submitting}
+                  value={form.email}
+                  onChange={(event) =>
+                    setForm((current) => ({
+                      ...current,
+                      email: event.target.value,
+                    }))
+                  }
+                />
+              </Field>
+
+              <Field id="contact-business" label="Business">
+                <input
+                  id="contact-business"
+                  className={styles.control}
+                  name="businessName"
+                  type="text"
+                  autoComplete="organization"
+                  maxLength={160}
+                  placeholder="Business name"
+                  disabled={submitting}
+                  value={form.businessName}
+                  onChange={(event) =>
+                    setForm((current) => ({
+                      ...current,
+                      businessName: event.target.value,
+                    }))
+                  }
+                />
+              </Field>
+
+              <Field id="contact-service" label="Service">
                 <div className={styles.selectWrap}>
                   <select
                     id="contact-service"
@@ -268,17 +238,17 @@ export function Contact() {
                     name="service"
                     required
                     disabled={submitting}
-                    value={form.service}
-                    onChange={(event) =>
+                    value={service}
+                    onChange={(event) => {
+                      const next = event.target.value;
+                      setServiceTouched(true);
                       setForm((current) => ({
                         ...current,
-                        service: event.target.value,
-                      }))
-                    }
+                        service: next,
+                      }));
+                    }}
                   >
-                    <option value="" disabled>
-                      Select service
-                    </option>
+                    <option value="">Select a service</option>
                     {SERVICE_OPTIONS.map((option) => (
                       <option key={option} value={option}>
                         {option}
@@ -302,14 +272,14 @@ export function Contact() {
                 </div>
               </Field>
 
-              <Field id="contact-details" label="Tell us more">
+              <Field id="contact-details" label="Details">
                 <textarea
                   id="contact-details"
                   className={`${styles.control} ${styles.textarea}`}
                   name="details"
                   rows={4}
                   maxLength={4000}
-                  placeholder="Describe your project, goals or anything else..."
+                  placeholder="The project, the timing, and anything we should know."
                   disabled={submitting}
                   value={form.details}
                   onChange={(event) =>
@@ -325,11 +295,11 @@ export function Contact() {
                 <Magnetic>
                   <button
                     type="submit"
-                    className={`btn btn-green disabled:cursor-not-allowed disabled:opacity-60 ${styles.submit}`}
+                    className={styles.submit}
                     disabled={submitting}
                     aria-busy={submitting}
                   >
-                    {submitting ? "Sending" : "Submit Request"}
+                    {submitting ? "Sending" : "Submit enquiry"}
                   </button>
                 </Magnetic>
                 {status === "error" ? (

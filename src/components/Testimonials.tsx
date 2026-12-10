@@ -1,11 +1,28 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import {
-  isPublicFeedbackSummary,
-  testimonials,
-} from "@/data/testimonials";
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type FocusEvent,
+  type KeyboardEvent,
+  type PointerEvent,
+} from "react";
+import { isPublicFeedbackSummary, testimonials } from "@/data/testimonials";
 import styles from "./Testimonials.module.css";
+
+const ADVANCE_MS = 8000;
+
+function subscribeToReducedMotion(onChange: () => void) {
+  const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+  media.addEventListener("change", onChange);
+  return () => media.removeEventListener("change", onChange);
+}
+
+function reducedMotionSnapshot() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
 
 function initials(name: string) {
   return name
@@ -19,6 +36,13 @@ function initials(name: string) {
 
 export function Testimonials() {
   const [index, setIndex] = useState(0);
+  const [userPaused, setUserPaused] = useState(false);
+  const [hoverPaused, setHoverPaused] = useState(false);
+  const reduceMotion = useSyncExternalStore(
+    subscribeToReducedMotion,
+    reducedMotionSnapshot,
+    () => false,
+  );
   const start = useRef<{
     x: number;
     y: number;
@@ -27,16 +51,26 @@ export function Testimonials() {
   } | null>(null);
   const reviews = testimonials.filter(isPublicFeedbackSummary);
 
-  if (reviews.length === 0) {
+  const count = reviews.length;
+  const playing = !reduceMotion && !userPaused && !hoverPaused && count > 1;
+
+  useEffect(() => {
+    if (!playing) return;
+    const timer = window.setInterval(() => {
+      setIndex((current) => current + 1);
+    }, ADVANCE_MS);
+    return () => window.clearInterval(timer);
+  }, [playing, index]);
+
+  if (count === 0) {
     return null;
   }
 
-  const count = reviews.length;
   const activeIndex = ((index % count) + count) % count;
   const active = reviews[activeIndex];
 
   function move(delta: number) {
-    setIndex((current) => (current + delta + count) % count);
+    setIndex((current) => current + delta);
   }
 
   function onControlKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
@@ -80,8 +114,23 @@ export function Testimonials() {
     move(dx < 0 ? 1 : -1);
   }
 
+  function onBlurCapture(event: FocusEvent<HTMLElement>) {
+    const next = event.relatedTarget;
+    if (next instanceof Node && event.currentTarget.contains(next)) return;
+    setHoverPaused(false);
+  }
+
+  const showPlay = reduceMotion || userPaused;
+
   return (
-    <section className={styles.section} aria-labelledby="client-feedback-heading">
+    <section
+      className={styles.section}
+      aria-labelledby="client-feedback-heading"
+      onMouseEnter={() => setHoverPaused(true)}
+      onMouseLeave={() => setHoverPaused(false)}
+      onFocusCapture={() => setHoverPaused(true)}
+      onBlurCapture={onBlurCapture}
+    >
       <h3 id="client-feedback-heading" className={styles.heading}>
         What clients say
       </h3>
@@ -128,17 +177,32 @@ export function Testimonials() {
         >
           Previous
         </button>
-        <span role="status" aria-atomic="true">
-          {activeIndex + 1} of {count}
+        <span className={styles.counter} role="status" aria-atomic="true">
+          {activeIndex + 1} / {count}
           <span className={styles.srOnly}>
             {`. ${active.name}, ${active.business}. ${active.summary}`}
           </span>
         </span>
-        <button type="button" onClick={() => move(1)} onKeyDown={onControlKeyDown}>
+        <button
+          type="button"
+          onClick={() => move(1)}
+          onKeyDown={onControlKeyDown}
+        >
           Next
         </button>
+        <button
+          type="button"
+          onClick={() => {
+            if (reduceMotion) return;
+            setUserPaused((current) => !current);
+          }}
+          disabled={reduceMotion}
+          aria-pressed={showPlay}
+        >
+          {showPlay ? "Play" : "Pause"}
+        </button>
       </div>
-      <p className={styles.hint}>Swipe the card, or use Previous and Next.</p>
+      <p className={styles.hint}>Swipe the card, or use the controls.</p>
     </section>
   );
 }

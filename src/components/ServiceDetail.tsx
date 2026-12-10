@@ -1,21 +1,17 @@
 import Image from "next/image";
 import Link from "next/link";
+import { caseStudies } from "@/data/case-studies";
 import {
   GROWTH_CONTACT,
-  GROWTH_STACK_INTRO,
   SERVICE_PRINCIPLES,
   getServiceFaqs,
   growthStack,
+  serviceEnquiryHref,
   servicePath,
   type GrowthSystem,
 } from "@/data/growth-stack";
-import {
-  APPROACH_INTRO,
-  APPROACH_SUPPORT,
-  type ApproachStage,
-} from "@/data/approach";
+import type { ApproachStage } from "@/data/approach";
 import { ProcessSteps } from "./service/ProcessSteps";
-import { FINAL_CTA } from "@/data/homepage-copy";
 import { Breadcrumb } from "./service/Breadcrumb";
 import { SERVICE_IMAGES } from "./service/images";
 import { ServiceNav } from "./service/ServiceNav";
@@ -36,9 +32,19 @@ export function ServiceDetail({ system }: { system: GrowthSystem }) {
   const searchPage = system.slug === "search-visibility";
   const condensedBenefits = system.slug === "digital-ecommerce";
   const stages = serviceStages(system);
+  const serviceIndex = growthStack.findIndex((item) => item.slug === system.slug);
+  const enquiryHref = serviceEnquiryHref(serviceIndex);
+  const websitePreviews =
+    system.slug === "digital-ecommerce"
+      ? caseStudies.filter(
+          (study) =>
+            study.name === "Atlantis Linen Services" ||
+            study.name === "Completely Secured",
+        )
+      : [];
 
   return (
-    <>
+    <div className={styles.shell}>
       <ServiceNav current={system.slug} />
       <div className={styles.page}>
         <Breadcrumb
@@ -49,7 +55,11 @@ export function ServiceDetail({ system }: { system: GrowthSystem }) {
           ]}
         />
 
-        <section className={styles.hero}>
+        <section
+          className={`${styles.hero} ${
+            websitePreviews.length > 0 ? styles.heroPlain : ""
+          }`}
+        >
           <div className={styles.heroCopy}>
             <p className={styles.eyebrow}>
               {system.number} / Pecunia Studios
@@ -71,14 +81,15 @@ export function ServiceDetail({ system }: { system: GrowthSystem }) {
               ))}
             </div>
             <div className={styles.actions}>
-              <a href={FINAL_CTA.href} className={`ps-button ${styles.pill}`}>
-                {FINAL_CTA.cta}
+              <a href={enquiryHref} className={styles.cta}>
+                Start a project
               </a>
               <a href="#what-we-do" className={styles.inlineLink}>
                 WHAT WE DO ↓
               </a>
             </div>
           </div>
+          {websitePreviews.length > 0 ? null : (
           <div
             className={`${styles.art} ${
               system.graphic === "search" ? styles.artSearch : ""
@@ -108,7 +119,32 @@ export function ServiceDetail({ system }: { system: GrowthSystem }) {
               <span className={styles.artCaption}>{system.name}</span>
             )}
           </div>
+          )}
         </section>
+
+        {websitePreviews.length > 0 ? (
+          <section className={styles.workPreview} aria-label="Selected website work">
+            {websitePreviews.map((study) =>
+              study.image ? (
+                <article key={study.url} className={styles.workCard}>
+                  <Image
+                    src={study.image.src}
+                    alt={study.image.alt}
+                    width={study.image.width}
+                    height={study.image.height}
+                    className={styles.workShot}
+                    sizes="(max-width: 700px) 100vw, 50vw"
+                  />
+                  <h2>{study.name}</h2>
+                  <p>{study.description}</p>
+                  <a href={study.url} target="_blank" rel="noreferrer">
+                    Visit site ↗
+                  </a>
+                </article>
+              ) : null,
+            )}
+          </section>
+        ) : null}
 
         <section className={styles.section} id="what-we-do">
           <div className={styles.sectionLabel}>
@@ -170,18 +206,8 @@ export function ServiceDetail({ system }: { system: GrowthSystem }) {
         <section className={styles.section}>
           <div className={styles.sectionLabel}>
             <span>03</span>
-            <h2>The Pecunia Approach</h2>
+            <h2>Studio approach</h2>
           </div>
-          {searchPage ? null : (
-            <>
-              <h3 className={styles.processStrap}>{APPROACH_INTRO}</h3>
-              <p className={styles.body}>{APPROACH_SUPPORT}</p>
-              <ProcessSteps />
-              <h3 className={`${styles.processStrap} ${styles.processFollow}`}>
-                How this service proceeds
-              </h3>
-            </>
-          )}
           <ProcessSteps stages={stages} />
         </section>
 
@@ -210,7 +236,7 @@ export function ServiceDetail({ system }: { system: GrowthSystem }) {
         <section className={styles.section}>
           <div className={styles.sectionLabel}>
             <span>05</span>
-            <h2>{GROWTH_STACK_INTRO}</h2>
+            <h2>Other services</h2>
           </div>
           <ul className={styles.related}>
             {others.map((item) => (
@@ -231,11 +257,11 @@ export function ServiceDetail({ system }: { system: GrowthSystem }) {
             Let&apos;s build the system to capture it.
           </h2>
           <p>{GROWTH_CONTACT}</p>
-          <a href={FINAL_CTA.href} className={`ps-button ${styles.pill}`}>
-            {FINAL_CTA.cta}
+          <a href={enquiryHref} className={styles.cta}>
+            Start a project
           </a>
         </section>
       </div>
-    </>
+    </div>
   );
 }

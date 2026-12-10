@@ -1,44 +1,50 @@
 import Link from "next/link";
-import { ABOUT } from "@/data/homepage-copy";
-import { Reveal } from "./Reveal";
+import { StudioProcess } from "./Method";
 import styles from "./About.module.css";
 
-const FOUNDING_EMPHASIS =
-  "Modern businesses shouldn't have to choose between great marketing and great technology.";
-const foundingEmphasisIndex = ABOUT.copy[0].indexOf(FOUNDING_EMPHASIS);
-const foundingLead = ABOUT.copy[0].slice(0, foundingEmphasisIndex);
-const foundingRest = ABOUT.copy[0].slice(
-  foundingEmphasisIndex + FOUNDING_EMPHASIS.length,
-);
+export const STUDIO_META = [
+  "Founded: 2023",
+  "Leadership: Marketing + AI Engineering",
+  "Based in: United Kingdom",
+] as const;
+
+export const STUDIO_NARRATIVE = [
+  "Pecunia Studios was founded by a marketing specialist and an AI specialist who shared a belief: modern businesses shouldn't have to choose between great marketing and great technology. The studio was built to bring both together.",
+  "Marketing creates demand. Technology creates leverage. Data creates clarity. Automation creates capacity. The work is to connect them.",
+] as const;
+
+const STUDIO_MORE = [
+  "Pecunia Studios works with ambitious businesses to build stronger digital ecosystems and to create systems capable of scaling with them.",
+  "We're not interested in being another name on your supplier list. We're here to build what's next.",
+] as const;
 
 export function About() {
   return (
-    <section className={`ps-section ${styles.section}`}>
+    <section
+      className={`ps-section ${styles.section}`}
+      aria-labelledby="about-page-heading"
+    >
       <div className="ps-inner">
-        <Reveal>
-          <Link href="/#about" aria-label="Back to Home" className={styles.back}>
-            ← Home
-          </Link>
-          <div className={styles.layout}>
-            <header>
-              <p className="ps-kicker">{ABOUT.subheading}</p>
-              <h1 className={`ps-h2 ${styles.title}`}>{ABOUT.heading}</h1>
-            </header>
-            <div className={styles.body}>
-              <p className={`ps-lead ${styles.lead}`}>
-                {foundingLead}
-                <span className={styles.emphasis}>{FOUNDING_EMPHASIS}</span>
-                {foundingRest}
-              </p>
-              <p className={`ps-lead ${styles.lead}`}>{ABOUT.copy[1]}</p>
-              {ABOUT.copy.slice(2).map((paragraph) => (
-                <p key={paragraph} className="ps-support">
-                  {paragraph}
-                </p>
-              ))}
-            </div>
-          </div>
-        </Reveal>
+        <Link href="/#studio" className={styles.back}>
+          ← Home
+        </Link>
+        <ul className={styles.meta}>
+          {STUDIO_META.map((line) => (
+            <li key={line}>{line}</li>
+          ))}
+        </ul>
+        <h1 id="about-page-heading" className={styles.title}>
+          About Pecunia Studios
+        </h1>
+        <div className={styles.body}>
+          {STUDIO_NARRATIVE.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+          {STUDIO_MORE.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
+        <StudioProcess />
       </div>
     </section>
   );

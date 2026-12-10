@@ -1,24 +1,18 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import {
-  HERO_CTA,
-  HERO_HEADLINES,
-  HERO_INTRO,
-  HERO_LEAD_IN,
-  HERO_SUPPORT,
+  HERO_EXPLORE,
+  HERO_EYEBROW,
+  HERO_SUBHEAD,
   HERO_TITLE,
 } from "@/data/hero-headlines";
-import { FINAL_CTA } from "@/data/homepage-copy";
+import { caseStudies } from "@/data/case-studies";
+import { PortfolioFolder } from "./PortfolioFolder";
 import styles from "./Hero.module.css";
 
-const HEADLINE_TYPE_MS = 80;
-const HEADLINE_HOLD_MS = 4500;
-const HEADLINE_EXIT_MS = 350;
-
 const REDUCED_QUERY = "(prefers-reduced-motion: reduce)";
-
-type HeadlinePhase = "typing" | "hold" | "exiting";
+const ADVANCE_MS = 30_000;
 
 function subscribeReduced(onStoreChange: () => void) {
   const query = window.matchMedia(REDUCED_QUERY);
@@ -31,149 +25,55 @@ function getReduced() {
 }
 
 export function Hero() {
-  const sectionRef = useRef<HTMLElement>(null);
   const reduced = useSyncExternalStore(subscribeReduced, getReduced, () => false);
-  const [headlineIndex, setHeadlineIndex] = useState(0);
-  const [typedCount, setTypedCount] = useState(HERO_HEADLINES[0].length);
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
-    if (reduced) return;
-
-    const section = sectionRef.current;
-    if (!section) return;
-
-    let cancelled = false;
-    let running = false;
-    let timer = 0;
-    let index = 0;
-    let char = HERO_HEADLINES[0].length;
-    let phase: HeadlinePhase = "hold";
-    let remaining = HEADLINE_HOLD_MS;
-    let startedAt = 0;
-    let inView = false;
-    let pageVisible = document.visibilityState === "visible";
-
-    setHeadlineIndex(0);
-    setTypedCount(char);
-
-    const clearTimer = () => {
-      window.clearTimeout(timer);
-      timer = 0;
-    };
-
-    const arm = (delay: number, fn: () => void) => {
-      remaining = delay;
-      startedAt = performance.now();
-      timer = window.setTimeout(fn, delay);
-    };
-
-    const step = () => {
-      if (cancelled) return;
-      const phrase = HERO_HEADLINES[index];
-
-      if (phase === "typing") {
-        char += 1;
-        setTypedCount(char);
-        if (char >= phrase.length) {
-          phase = "hold";
-          arm(HEADLINE_HOLD_MS, step);
-        } else {
-          arm(HEADLINE_TYPE_MS, step);
-        }
-        return;
-      }
-
-      if (phase === "hold") {
-        phase = "exiting";
-        arm(HEADLINE_EXIT_MS, step);
-        return;
-      }
-
-      index = (index + 1) % HERO_HEADLINES.length;
-      const next = HERO_HEADLINES[index];
-      char = Math.min(1, next.length);
-      phase = char >= next.length ? "hold" : "typing";
-      setHeadlineIndex(index);
-      setTypedCount(next.length === 0 ? 0 : Math.max(char, 1));
-      arm(phase === "hold" ? HEADLINE_HOLD_MS : HEADLINE_TYPE_MS, step);
-    };
-
-    const halt = () => {
-      if (!running) return;
-      running = false;
-      const waited = startedAt ? performance.now() - startedAt : 0;
-      remaining = Math.max(0, remaining - waited);
-      startedAt = 0;
-      clearTimer();
-    };
-
-    const resume = () => {
-      if (running || cancelled || !inView || !pageVisible) return;
-      running = true;
-      arm(remaining, step);
-    };
-
-    const sync = () => {
-      if (inView && pageVisible) resume();
-      else halt();
-    };
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        inView = entry.isIntersecting;
-        sync();
-      },
-      { threshold: 0.2 },
-    );
-    observer.observe(section);
-
-    const onVisibility = () => {
-      pageVisible = document.visibilityState === "visible";
-      sync();
-    };
-    document.addEventListener("visibilitychange", onVisibility);
-
-    return () => {
-      cancelled = true;
-      running = false;
-      clearTimer();
-      observer.disconnect();
-      document.removeEventListener("visibilitychange", onVisibility);
-    };
-  }, [reduced]);
-
-  const currentHeadline = HERO_HEADLINES[headlineIndex] ?? HERO_HEADLINES[0];
-  const shown =
-    reduced || typedCount <= 0
-      ? currentHeadline
-      : currentHeadline.slice(0, typedCount);
+    if (reduced || paused) return;
+    const id = window.setTimeout(() => {
+      setIndex((current) => (current + 1) % caseStudies.length);
+    }, ADVANCE_MS);
+    return () => window.clearTimeout(id);
+  }, [reduced, paused, index]);
 
   return (
-    <section ref={sectionRef} className={styles.hero}>
-      <h1 className={styles.title}>{HERO_TITLE}</h1>
-      <p className={styles.intro}>{HERO_INTRO}</p>
-      <p className={styles.lead}>{HERO_LEAD_IN}</p>
-      <p className={styles.headline}>
-        {HERO_HEADLINES.map((headline) => (
-          <span key={headline} className={styles.sizer} aria-hidden="true">
-            {headline}
-          </span>
-        ))}
-        <span className={styles.visible} aria-hidden="true">
-          {shown}
-        </span>
-        <span className={styles.live} aria-live="polite">
-          {currentHeadline}
-        </span>
-      </p>
-      {HERO_SUPPORT.map((paragraph) => (
-        <p key={paragraph} className={styles.support}>
-          {paragraph}
-        </p>
-      ))}
-      <a href={FINAL_CTA.href} className="ps-button">
-        {HERO_CTA}
-      </a>
+    <section id="work" className={styles.stage} aria-labelledby="work-heading">
+      <div className={styles.inner}>
+        <div className={styles.copy}>
+          <p className={styles.eyebrow}>{HERO_EYEBROW}</p>
+          <h1 id="work-heading" className={styles.title}>
+            {HERO_TITLE}
+          </h1>
+          <p className={styles.subhead}>{HERO_SUBHEAD}</p>
+          <a className={styles.explore} href="#work-archive">
+            {HERO_EXPLORE}
+          </a>
+          <ul className={styles.pills} aria-label="Case studies">
+            {caseStudies.map((study, studyIndex) => (
+              <li key={study.url}>
+                <button
+                  type="button"
+                  className={styles.pill}
+                  aria-pressed={index === studyIndex}
+                  aria-controls="work-archive"
+                  onClick={() => setIndex(studyIndex)}
+                >
+                  <span className={styles.pillNumber}>{study.number}</span>
+                  {study.shortName}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <PortfolioFolder
+          studies={caseStudies}
+          index={index}
+          reducedMotion={reduced}
+          paused={paused}
+          onPausedChange={setPaused}
+        />
+      </div>
     </section>
   );
 }

@@ -1,107 +1,89 @@
-/*
- * About teaser. Pale green #B9E9BC, dark #181410 text.
- * The source portrait is 720×899. The frame stays at most 420px wide
- * at that ratio, so the photo is never displayed above its native width.
- */
-
-.section {
-  background: #B9E9BC;
-  color: #181410;
+.section.section {
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas,
+    monospace;
+  background: var(--paper, #f7f6f2);
+  color: var(--ink, #141916);
+  border-bottom: 0;
 }
 
-.section :focus-visible {
-  outline-color: #181410;
+.anchor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  overflow: hidden;
 }
 
-.kicker.kicker {
-  margin: 0;
-  color: #181410;
-}
-
-.layout {
-  display: grid;
-  gap: 22px;
-}
-
-.frame {
-  width: min(100%, 420px);
-  justify-self: center;
-}
-
-.photo {
-  display: block;
-  width: 100%;
-  max-width: 420px;
-  height: auto;
-  border-radius: 18px;
-  box-shadow: 0 25px 60px #25422f25;
+.kicker {
+  margin: 0 0 12px;
+  color: var(--accent, #008753);
+  font-family: var(--font-mono, "IBM Plex Mono"), ui-monospace, SFMono-Regular,
+    Menlo, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  text-transform: uppercase;
 }
 
 .title {
-  margin: 0;
-  color: #181410;
-  font-size: clamp(28px, 4.5vw, 46px);
+  margin: 0 0 22px;
+  max-width: 12ch;
+  color: var(--ink, #141916);
+  font-size: clamp(36px, 5vw, 64px);
   font-weight: 800;
-  line-height: 1.08;
-  letter-spacing: -2px;
+  letter-spacing: -0.04em;
+  line-height: 0.98;
 }
 
-.body p {
-  margin: 0 0 20px;
-  color: #181410;
+.meta {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 28px;
+  padding: 0;
+  list-style: none;
+  color: var(--ink, #141916);
+  font-family: var(--font-mono, "IBM Plex Mono"), ui-monospace, SFMono-Regular,
+    Menlo, Consolas, monospace;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.5;
 }
 
-.button.button {
-  border-color: #181410;
-  background: transparent;
-  color: #181410;
+.narrative {
+  max-width: 68ch;
 }
 
-.button.button:hover {
-  border-color: #181410;
-  background: rgba(24, 20, 16, 0.08);
+.narrative p {
+  margin: 0 0 16px;
+  color: var(--ink, #141916);
+  font-family: var(--font-serif, "Fraunces"), Georgia, "Times New Roman", serif;
+  font-size: clamp(18px, 2vw, 22px);
+  font-weight: 500;
+  line-height: 1.45;
 }
 
-@media (min-width: 1024px) {
-  .layout {
-    grid-template-columns: minmax(0, 1fr) 420px;
-    grid-template-rows: auto auto 1fr;
-    column-gap: clamp(40px, 5vw, 72px);
-    row-gap: 18px;
-    align-items: start;
-  }
+.more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 18px;
+  color: var(--ink, #141916);
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+}
 
-  .kicker,
-  .title,
-  .body {
-    grid-column: 1;
-    min-width: 0;
-  }
-
-  .kicker {
-    grid-row: 1;
-  }
-
-  .title {
-    grid-row: 2;
-  }
-
-  .body {
-    grid-row: 3;
-    align-self: start;
-  }
-
-  .frame {
-    grid-column: 2;
-    grid-row: 1 / span 3;
-    align-self: center;
-    justify-self: end;
-    width: min(100%, 420px);
-  }
+.more:hover {
+  color: var(--accent, #008753);
 }
 
 @media (max-width: 650px) {
   .title {
-    letter-spacing: -1.3px;
+    font-size: 36px;
+    letter-spacing: -0.03em;
   }
 }

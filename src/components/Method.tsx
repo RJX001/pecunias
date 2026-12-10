@@ -1,83 +1,75 @@
 "use client";
 
-import { useEffect, useRef, type CSSProperties } from "react";
-import {
-  APPROACH_HEADING,
-  APPROACH_INTRO,
-  APPROACH_SUPPORT,
-  approachStages,
-} from "@/data/approach";
-import { Reveal } from "./Reveal";
+import { useId, useState } from "react";
+import { approachStages } from "@/data/approach";
 import styles from "./Method.module.css";
 
-export function Method() {
-  const listRef = useRef<HTMLOListElement>(null);
+function stageParts(title: string) {
+  const match = /^(\d+)\s+(.+)$/.exec(title);
+  if (!match) return { number: "", label: title };
+  return { number: match[1], label: match[2] };
+}
 
-  useEffect(() => {
-    const list = listRef.current;
-    if (!list) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const steps = Array.from(list.children) as HTMLElement[];
-    const pending = steps.filter((step) => {
-      if (step.getBoundingClientRect().top < window.innerHeight) {
-        step.dataset.drawn = "true";
-        return false;
-      }
-      return true;
-    });
-    list.dataset.armed = "true";
-    if (pending.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          (entry.target as HTMLElement).dataset.drawn = "true";
-          observer.unobserve(entry.target);
-        }
-      },
-      { rootMargin: "0px 0px -12% 0px" },
-    );
-    pending.forEach((step) => observer.observe(step));
-    return () => observer.disconnect();
-  }, []);
+export function StudioProcess() {
+  const baseId = useId();
+  const [open, setOpen] = useState<boolean[]>(() =>
+    approachStages.map(() => false),
+  );
 
   return (
-    <section
-      id="approach"
-      aria-labelledby="approach-heading"
-      className="ps-section"
-    >
-      <div className="ps-inner">
-        <Reveal>
-          <p className="ps-kicker" aria-hidden="true">
-            {APPROACH_HEADING}
-          </p>
-          <h2 id="approach-heading" className="ps-h2">
-            {APPROACH_HEADING}
-          </h2>
-          <p className="ps-lead">{APPROACH_INTRO}</p>
-          <p className="ps-support">{APPROACH_SUPPORT}</p>
-        </Reveal>
-
-        <ol ref={listRef} className={styles.steps}>
-          {approachStages.map((stage, index) => (
-            <li
-              key={stage.title}
-              className={styles.step}
-              style={{ "--step-column": index % 2 } as CSSProperties}
-            >
-              <h3 className={styles.title}>{stage.title}</h3>
-              {stage.body.map((paragraph) => (
-                <p key={paragraph} className={styles.body}>
-                  {paragraph}
-                </p>
-              ))}
+    <div className={styles.process}>
+      <h3 className={styles.heading}>Process</h3>
+      <ol className={styles.list}>
+        {approachStages.map((stage, index) => {
+          const expanded = open[index] ?? false;
+          const buttonId = `${baseId}-stage-${index}`;
+          const panelId = `${baseId}-panel-${index}`;
+          const { number, label } = stageParts(stage.title);
+          return (
+            <li key={stage.title} className={styles.item}>
+              <button
+                type="button"
+                id={buttonId}
+                className={styles.trigger}
+                aria-expanded={expanded}
+                aria-controls={panelId}
+                onClick={() =>
+                  setOpen((current) =>
+                    current.map((value, item) =>
+                      item === index ? !value : value,
+                    ),
+                  )
+                }
+              >
+                {number ? <span className={styles.number}>{number}</span> : null}
+                <span className={styles.stageTitle}>{label}</span>
+                <span className={styles.marker} aria-hidden="true">
+                  {expanded ? "–" : "+"}
+                </span>
+              </button>
+              <div
+                id={panelId}
+                role="region"
+                aria-labelledby={buttonId}
+                hidden={!expanded}
+                className={styles.panel}
+              >
+                {stage.body.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
             </li>
-          ))}
-        </ol>
-      </div>
-    </section>
+          );
+        })}
+      </ol>
+    </div>
   );
+}
+
+/**
+ * The homepage studio band renders these four stages.
+ * This export stays empty so the page does not show a second process.
+ */
+export function Method() {
+  return null;
 }

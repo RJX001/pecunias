@@ -1,58 +1,86 @@
 /**
- * Confirmed Premium Websites projects.
- * Descriptions are factual notes from the approved prototype.
- * Do not add results, awards, testimonials or unconfirmed projects.
+ * Approved archive studies for the #work hero.
+ * Descriptions are factual notes only. Do not add results, awards or metrics.
+ * Screenshot files are 1265×712 (VP8 keyframes).
  */
 
-export type PremiumWebsite = {
+export const PROJECT_SHOT = { width: 1265, height: 712 } as const;
+
+export type PortfolioStudy = {
+  number: string;
+  shortName: string;
   name: string;
   url: string;
-  host: string;
-  image: string;
-  imageAlt: string;
-  category: string;
+  disciplines: readonly [string, string];
   description: string;
+  image: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+  } | null;
 };
 
-export const caseStudies: readonly PremiumWebsite[] = [
+export const caseStudies: readonly PortfolioStudy[] = [
   {
+    number: "01",
+    shortName: "Atlantis",
     name: "Atlantis Linen Services",
     url: "https://atlantislinenservices.co.uk/",
-    host: "atlantislinenservices.co.uk",
-    image: "/images/projects/atlantis.webp",
-    imageAlt: "Homepage preview of Atlantis Linen Services",
-    category: "Hospitality & commercial laundry",
+    disciplines: ["Website Design", "Digital Content"],
     description:
-      "A cinematic service website bringing linen hire, product choices and quotation journeys together.",
+      "Website design and content for a linen hire service used by UK hotels, serviced apartments and restaurants.",
+    image: {
+      src: "/images/projects/atlantis.webp",
+      alt: "homepage preview of Atlantis Linen Services",
+      width: PROJECT_SHOT.width,
+      height: PROJECT_SHOT.height,
+    },
   },
   {
+    number: "02",
+    shortName: "CardChart",
     name: "CardChart",
     url: "https://www.cardchart.co.uk/",
-    host: "www.cardchart.co.uk",
-    image: "/images/projects/cardchart.webp",
-    imageAlt: "Homepage preview of CardChart",
-    category: "Trading card platform",
+    disciplines: ["Platform Development", "AI Engineering"],
     description:
-      "A card-market interface connecting search, pricing, collection tools and market insights.",
+      "Platform development and AI engineering for a trading card market, bringing pricing insights and tools into one place.",
+    image: {
+      src: "/images/projects/cardchart.webp",
+      alt: "homepage preview of CardChart",
+      width: PROJECT_SHOT.width,
+      height: PROJECT_SHOT.height,
+    },
   },
   {
-    name: "Beckbury Chippy",
-    url: "https://beckburychippy.food2go.co.uk/",
-    host: "beckburychippy.food2go.co.uk",
-    image: "/images/projects/beckbury.webp",
-    imageAlt: "Homepage preview of Beckbury Chippy",
-    category: "Restaurant & online ordering",
+    number: "03",
+    shortName: "Marketplays",
+    name: "Marketplays",
+    url: "https://marketplays.co.uk/",
+    disciplines: ["Marketplace Design", "Platform Development"],
     description:
-      "A branded takeaway storefront giving customers a clear route to the menu and online ordering.",
+      "Marketplace design and platform development, so businesses can discover advertising spaces and connect with the people who own them.",
+    image: null,
   },
   {
+    number: "04",
+    shortName: "Completely Secured",
     name: "Completely Secured",
     url: "https://completelysecured.co.uk/",
-    host: "completelysecured.co.uk",
-    image: "/images/projects/secured.webp",
-    imageAlt: "Homepage preview of Completely Secured",
-    category: "Security & e-commerce",
+    disciplines: ["E-commerce", "Website Design"],
     description:
-      "A security product storefront showcasing bollards, installation services and online shopping.",
+      "E-commerce website design bringing bollard products and installation services together.",
+    image: {
+      src: "/images/projects/secured.webp",
+      alt: "homepage preview of Completely Secured",
+      width: PROJECT_SHOT.width,
+      height: PROJECT_SHOT.height,
+    },
   },
 ];
+
+export const FOLDER_TITLE_LEAD = "Connected Digital Systems";
+export const FOLDER_TITLE_TAIL = "Platforms";
+export const FOLDER_DISCIPLINES =
+  "HOSPITALITY · AI · MARKETPLACES · E-COMMERCE";
+export const FOLDER_ESTABLISHED = "UK · EST. 2023";
