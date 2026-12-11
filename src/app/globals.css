@@ -65,11 +65,11 @@
  */
 @layer base {
   :root {
-    --font-logo: "Montserrat", sans-serif;
-    --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-montserrat: "Montserrat", Arial, Helvetica, sans-serif;
+    --font-logo: var(--font-montserrat), "Montserrat", Arial, Helvetica, sans-serif;
+    --font-sans: var(--font-montserrat), "Montserrat", Arial, Helvetica, sans-serif;
     --font-serif: "Fraunces", Georgia, serif;
     --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
-    --font-montserrat: var(--font-logo);
   }
 }
 
@@ -115,10 +115,10 @@
   --color-header-bg: var(--header-bg);
   --color-recessed-bg: var(--recessed-bg);
 
-  --font-sans: var(--font-sans), "Plus Jakarta Sans", sans-serif;
+  --font-sans: var(--font-montserrat), "Montserrat", Arial, Helvetica, sans-serif;
   --font-serif: var(--font-serif), Fraunces, Georgia, serif;
   --font-mono: var(--font-mono), "IBM Plex Mono", ui-monospace, monospace;
-  --font-display: var(--font-sans), "Plus Jakarta Sans", sans-serif;
+  --font-display: var(--font-montserrat), "Montserrat", Arial, Helvetica, sans-serif;
 }
 
 * {
@@ -146,7 +146,7 @@ body {
   overflow-x: clip;
   background: var(--bg);
   color: var(--fg);
-  font-family: var(--font-sans), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--font-montserrat), "Montserrat", Arial, Helvetica, sans-serif;
   font-size: 15px;
   line-height: 1.75;
   font-weight: 800;
@@ -213,8 +213,9 @@ a {
 
 .display,
 h1,
-h2 {
-  font-family: var(--font-sans), "Plus Jakarta Sans", sans-serif;
+h2,
+h3 {
+  font-family: var(--font-montserrat), "Montserrat", Arial, Helvetica, sans-serif;
   font-weight: 800;
 }
 
@@ -243,7 +244,7 @@ h2 {
   padding: 14px 22px;
   border: 1px solid transparent;
   border-radius: 0;
-  font-family: var(--font-sans), "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-montserrat), "Montserrat", Arial, Helvetica, sans-serif;
   font-size: 14px;
   font-weight: 800;
   letter-spacing: -0.01em;

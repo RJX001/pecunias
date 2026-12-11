@@ -1,6 +1,7 @@
 import { Header } from "@/components/Header";
 import { HashScroll } from "@/components/HashScroll";
 import { Hero } from "@/components/Hero";
+import { CtaStrip } from "@/components/CtaStrip";
 import { GrowthStack } from "@/components/GrowthStack";
 import { AboutTeaser } from "@/components/AboutTeaser";
 import { Contact } from "@/components/Contact";
@@ -13,6 +14,7 @@ export default function Home() {
       <Header />
       <main className="relative isolate">
         <Hero />
+        <CtaStrip />
         <GrowthStack />
         <AboutTeaser />
         <Contact />

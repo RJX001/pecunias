@@ -15,7 +15,7 @@
 
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--font-sans), "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-montserrat), "Montserrat", Arial, Helvetica, sans-serif;
   padding: clamp(56px, 8vw, 96px) clamp(20px, 4.5vw, 64px);
   border-bottom: 1px solid var(--rule);
 }
@@ -59,7 +59,7 @@
   margin: 0 0 16px;
   color: var(--ink);
   font-size: clamp(2.4rem, 5vw, 3.75rem);
-  font-weight: 650;
+  font-weight: 800;
   letter-spacing: -0.045em;
   line-height: 1.02;
 }

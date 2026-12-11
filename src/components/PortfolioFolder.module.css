@@ -1,7 +1,33 @@
 .archive,
 .archiveOpen {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
   min-width: 0;
   outline: none;
+}
+
+.folderSlot {
+  position: relative;
+  width: min(100%, 248px);
+  height: 324px;
+  margin-inline: auto;
+}
+
+.folderSlot .scene {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 430px;
+  max-width: none;
+  margin: 0;
+  transform: translateX(-50%) scale(0.56);
+  transform-origin: top center;
+}
+
+.reelCol {
+  width: 100%;
+  min-width: 0;
 }
 
 .reel {
@@ -20,7 +46,7 @@
   scroll-snap-align: start;
 }
 
-.archive > .position {
+.reelCol > .position {
   margin: 14px 2px 0;
 }
 
@@ -158,9 +184,9 @@
 .coverTitle {
   margin: 0;
   color: #ffffff;
-  font-family: var(--font-sans), "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-montserrat), "Montserrat", Arial, Helvetica, sans-serif;
   font-size: clamp(1.65rem, 2.5vw, 2.05rem);
-  font-weight: 600;
+  font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1.12;
 }
@@ -197,6 +223,8 @@
 }
 
 .study {
+  --site-accent: #2bd96b;
+  --site-text: #ffffff;
   display: grid;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.14);
@@ -205,6 +233,61 @@
   background: #101916;
   color: #ffffff;
   box-shadow: 0 28px 60px rgba(0, 0, 0, 0.38);
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease,
+    color 220ms ease;
+}
+
+.study[data-active="true"][data-site="atlantis"] {
+  --site-text: #1a3330;
+  --site-accent: #3f6f6a;
+  background-color: #c5ddd8;
+  border-color: #9bbfba;
+  color: #1a3330;
+  box-shadow:
+    0 28px 60px rgba(0, 0, 0, 0.28),
+    0 0 36px rgba(155, 191, 186, 0.35);
+}
+
+.study[data-active="true"][data-site="cardchart"] {
+  --site-text: #3a3016;
+  --site-accent: #8a6a32;
+  background-color: #e8d7b0;
+  border-color: #d4c08a;
+  color: #3a3016;
+  box-shadow:
+    0 28px 60px rgba(0, 0, 0, 0.28),
+    0 0 36px rgba(212, 192, 138, 0.35);
+}
+
+.study[data-active="true"][data-site="marketplays"] {
+  --site-text: #1c3326;
+  --site-accent: #4e7358;
+  background-color: #c9dcce;
+  border-color: #a8c4b0;
+  color: #1c3326;
+  box-shadow:
+    0 28px 60px rgba(0, 0, 0, 0.28),
+    0 0 36px rgba(168, 196, 176, 0.35);
+}
+
+.study[data-active="true"][data-site="secured"] {
+  --site-text: #3d2818;
+  --site-accent: #a85a28;
+  background-color: #f0cdb6;
+  border-color: #e2b08a;
+  color: #3d2818;
+  box-shadow:
+    0 28px 60px rgba(0, 0, 0, 0.28),
+    0 0 36px rgba(226, 176, 138, 0.4);
+}
+
+.study[data-active="true"] .name,
+.study[data-active="true"] .description,
+.study[data-active="true"] .visit {
+  color: var(--site-text);
 }
 
 .preview {
@@ -256,12 +339,13 @@
 
 .index {
   margin: 0;
-  color: #2bd96b;
+  color: var(--site-accent, #2bd96b);
   font-family: var(--font-mono), "IBM Plex Mono", ui-monospace, monospace;
   font-size: 0.78rem;
   font-weight: 500;
   letter-spacing: 0.16em;
   line-height: 1;
+  transition: color 220ms ease;
 }
 
 .name {
@@ -271,6 +355,7 @@
   font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1.08;
+  transition: color 220ms ease;
 }
 
 .tags {
@@ -300,6 +385,7 @@
   font-size: 1rem;
   font-weight: 500;
   line-height: 1.55;
+  transition: color 220ms ease;
 }
 
 .visit {
@@ -313,10 +399,12 @@
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.28em;
+  transition: color 220ms ease;
 }
 
-.visit:hover {
-  color: #2bd96b;
+.visit:hover,
+.study[data-active="true"] .visit:hover {
+  color: var(--site-accent, #2bd96b);
 }
 
 .controls {
@@ -395,9 +483,36 @@
   border: 0;
 }
 
+@media (min-width: 900px) {
+  .archive {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .folderSlot {
+    width: 200px;
+    height: 268px;
+    margin: 0;
+  }
+
+  .folderSlot .scene {
+    top: 50%;
+    transform: translate(-50%, -50%) scale(0.45);
+    transform-origin: center center;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .book {
     transform: none;
+    transition: none;
+  }
+
+  .study,
+  .index,
+  .name,
+  .description,
+  .visit {
     transition: none;
   }
 }

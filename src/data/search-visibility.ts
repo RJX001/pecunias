@@ -134,9 +134,10 @@ export const SEARCH_VISIBILITY_PAGE: {
   steps: readonly SearchVisibilityDetail[];
   faqs: readonly SearchVisibilityFaq[];
 } = {
-  name: "Search Engine Optimisation",
+  name: "SEO",
   number: "04",
-  description: "Help the right people discover your business.",
+  description:
+    "Help the right people discover your business. (Search Engine Optimisation)",
   body: [
     "Search visibility starts with a website people can use and search engines can understand. We bring technical SEO, local presence and useful content together to help customers discover and evaluate your business.",
     "We also review how clearly your business and expertise are represented in AI-assisted search. The foundations remain the same: accessible pages, reliable information and answers that serve a real customer need.",

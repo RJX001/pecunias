@@ -492,7 +492,7 @@ export const growthStack: readonly GrowthSystem[] = [
     slug: "search-visibility",
     number: SEARCH_VISIBILITY_PAGE.number,
     name: SEARCH_VISIBILITY_PAGE.name,
-    seoTitle: "Search Engine Optimisation · Pecunia Studios",
+    seoTitle: "SEO · Pecunia Studios",
     seoDescription:
       "Technical, local and on-page SEO, e-commerce optimisation and clear content that helps people and search systems understand your business.",
     title: `${SEARCH_VISIBILITY_PAGE.number} — ${SEARCH_VISIBILITY_PAGE.name}`,
@@ -800,7 +800,7 @@ export function getGrowthSystem(slug: string): GrowthSystem | undefined {
 
 /** Enquiry deep link. Index 0 is Websites & Apps; index 5 is EPOS & CRM. */
 export function serviceEnquiryHref(index: number) {
-  return `/?service=${index}#contact`;
+  return `/?service=${index}#scoped-enquiry`;
 }
 
 export function servicePath(slug: GrowthSystemSlug) {

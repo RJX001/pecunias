@@ -4,6 +4,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import {
   HERO_EXPLORE,
   HERO_EYEBROW,
+  HERO_START,
   HERO_SUBHEAD,
   HERO_TITLE,
 } from "@/data/hero-headlines";
@@ -46,15 +47,21 @@ export function Hero() {
             {HERO_TITLE}
           </h1>
           <p className={styles.subhead}>{HERO_SUBHEAD}</p>
-          <a className={styles.explore} href="#work-archive">
-            {HERO_EXPLORE}
-          </a>
+          <div className={styles.actions}>
+            <a className={styles.start} href="#scoped-enquiry">
+              {HERO_START}
+            </a>
+            <a className={styles.explore} href="#work-archive">
+              {HERO_EXPLORE}
+            </a>
+          </div>
           <ul className={styles.pills} aria-label="Case studies">
             {caseStudies.map((study, studyIndex) => (
               <li key={study.url}>
                 <button
                   type="button"
                   className={styles.pill}
+                  data-site={studyIndex}
                   aria-pressed={index === studyIndex}
                   aria-controls="work-archive"
                   onClick={() => setIndex(studyIndex)}
@@ -72,6 +79,7 @@ export function Hero() {
           reducedMotion={reduced}
           paused={paused}
           onPausedChange={setPaused}
+          onIndexChange={setIndex}
         />
       </div>
     </section>

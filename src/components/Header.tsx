@@ -16,7 +16,7 @@ const NAV_LINKS = [
   { href: "/#studio", label: "Studio" },
 ] as const;
 
-const CTA = { href: "/#contact", label: "Start a project" } as const;
+const CTA = { href: "/#scoped-enquiry", label: "Start a project" } as const;
 
 function isCurrent(pathname: string, href: string) {
   if (href.includes("#")) return false;

@@ -1,7 +1,7 @@
 .stage {
   background-color: #080d0b;
   color: #ffffff;
-  font-family: var(--font-sans), "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-montserrat), "Montserrat", Arial, Helvetica, sans-serif;
   font-weight: 500;
   padding: clamp(48px, 6vw, 88px) clamp(20px, 4.5vw, 64px);
 }
@@ -31,7 +31,7 @@
 
 .eyebrow {
   margin: 0 0 18px;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(244, 247, 245, 0.72);
   font-family: var(--font-mono), "IBM Plex Mono", ui-monospace, monospace;
   font-size: 0.72rem;
   font-weight: 500;
@@ -44,7 +44,7 @@
   margin: 0;
   color: #ffffff;
   font-size: clamp(2.7rem, 5vw, 4.35rem);
-  font-weight: 600;
+  font-weight: 800;
   letter-spacing: -0.045em;
   line-height: 0.98;
 }
@@ -52,16 +52,46 @@
 .subhead {
   max-width: 34ch;
   margin: 18px 0 0;
-  color: rgba(255, 255, 255, 0.78);
+  color: #2bd96b;
   font-size: 1.125rem;
   font-weight: 500;
   line-height: 1.5;
 }
 
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 18px;
+  max-width: 100%;
+  margin-top: 28px;
+}
+
+.start {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: #2bd96b;
+  color: #06170d;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+}
+
+.start:hover {
+  background: #24c35f;
+  color: #06170d;
+}
+
 .explore {
   display: inline-flex;
   align-items: center;
-  margin-top: 28px;
   color: #ffffff;
   font-weight: 600;
   line-height: 1.2;
@@ -99,16 +129,38 @@
   line-height: 1;
   white-space: nowrap;
   cursor: pointer;
+  transition:
+    background-color 220ms ease,
+    color 220ms ease,
+    border-color 220ms ease;
 }
 
-.pill:hover {
+.pill:hover:not([aria-pressed="true"]) {
   border-color: #2bd96b;
 }
 
-.pill[aria-pressed="true"] {
-  border-color: #ffffff;
-  background: #ffffff;
-  color: #080d0b;
+.pill[aria-pressed="true"][data-site="0"] {
+  background: #c5ddd8;
+  border-color: #9bbfba;
+  color: #1a3330;
+}
+
+.pill[aria-pressed="true"][data-site="1"] {
+  background: #e8d7b0;
+  border-color: #d4c08a;
+  color: #3a3016;
+}
+
+.pill[aria-pressed="true"][data-site="2"] {
+  background: #c9dcce;
+  border-color: #a8c4b0;
+  color: #1c3326;
+}
+
+.pill[aria-pressed="true"][data-site="3"] {
+  background: #f0cdb6;
+  border-color: #e2b08a;
+  color: #3d2818;
 }
 
 .pillNumber {

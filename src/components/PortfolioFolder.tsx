@@ -11,9 +11,27 @@ type PortfolioFolderProps = {
   reducedMotion: boolean;
   paused: boolean;
   onPausedChange: (paused: boolean) => void;
+  onIndexChange: (index: number) => void;
 };
 
 const COLUMNS = [231, 361, 491, 621, 751, 881, 1011];
+const SITE_IDS = ["atlantis", "cardchart", "marketplays", "secured"] as const;
+const PROGRAMMATIC_GUARD_MS = 700;
+const SETTLE_MS = 120;
+const OBSERVER_THRESHOLD = 0.6;
+
+function centreIndex(reel: HTMLElement, count: number) {
+  const width = reel.clientWidth;
+  if (width <= 0 || count <= 0) return 0;
+  const raw = Math.round(reel.scrollLeft / width);
+  return Math.min(count - 1, Math.max(0, raw));
+}
+
+function slideScrollLeft(reel: HTMLElement, slide: HTMLElement) {
+  const reelBox = reel.getBoundingClientRect();
+  const slideBox = slide.getBoundingClientRect();
+  return reel.scrollLeft + slideBox.left - reelBox.left;
+}
 
 export function PortfolioFolder({
   studies,
@@ -21,92 +39,214 @@ export function PortfolioFolder({
   reducedMotion,
   paused,
   onPausedChange,
+  onIndexChange,
 }: PortfolioFolderProps) {
   const reelRef = useRef<HTMLDivElement>(null);
+  const indexRef = useRef(index);
+  const onIndexChangeRef = useRef(onIndexChange);
+  const echoedIndex = useRef<number | null>(null);
+  const programmatic = useRef(false);
   const total = studies.length;
   const totalLabel = String(total).padStart(2, "0");
 
+  indexRef.current = index;
+  onIndexChangeRef.current = onIndexChange;
+
   useEffect(() => {
     const reel = reelRef.current;
-    const slide = reel?.querySelector<HTMLElement>(`[data-index="${index}"]`);
-    if (!reel || !slide) return;
+    if (!reel) return;
+
+    // Parent index caught up with a swipe we already reported. Do not scroll again.
+    if (echoedIndex.current === index) {
+      echoedIndex.current = null;
+      return;
+    }
+    echoedIndex.current = null;
+
+    const slide = reel.querySelector<HTMLElement>(`[data-index="${index}"]`);
+    if (!slide) return;
+
+    const left = slideScrollLeft(reel, slide);
+    if (Math.abs(reel.scrollLeft - left) <= 1) return;
+
+    programmatic.current = true;
     reel.scrollTo({
-      left: slide.offsetLeft,
+      left,
       behavior: reducedMotion ? "auto" : "smooth",
     });
+
+    if (Math.abs(reel.scrollLeft - left) <= 1) {
+      programmatic.current = false;
+      return;
+    }
+
+    const stopGuard = () => {
+      programmatic.current = false;
+    };
+    const timer = window.setTimeout(stopGuard, PROGRAMMATIC_GUARD_MS);
+    const onScrollEnd = () => {
+      window.clearTimeout(timer);
+      stopGuard();
+    };
+    reel.addEventListener("scrollend", onScrollEnd, true);
+
+    return () => {
+      window.clearTimeout(timer);
+      reel.removeEventListener("scrollend", onScrollEnd, true);
+      programmatic.current = false;
+    };
   }, [index, reducedMotion]);
 
+  useEffect(() => {
+    const reel = reelRef.current;
+    if (!reel) return;
+
+    const ratios = new Map<number, number>();
+    const slides = [...reel.querySelectorAll<HTMLElement>("[data-index]")];
+
+    const publish = (next: number) => {
+      if (programmatic.current) return;
+      if (!Number.isInteger(next) || next < 0 || next >= studies.length) return;
+      if (next === indexRef.current || next === echoedIndex.current) return;
+      echoedIndex.current = next;
+      onIndexChangeRef.current(next);
+    };
+
+    const bestObserved = () => {
+      let chosen = -1;
+      let best = 0;
+      ratios.forEach((ratio, slideIndex) => {
+        if (ratio >= OBSERVER_THRESHOLD && ratio >= best) {
+          best = ratio;
+          chosen = slideIndex;
+        }
+      });
+      return chosen;
+    };
+
+    let trailing: number | null = null;
+
+    const publishCentre = () => {
+      if (programmatic.current) return;
+      publish(centreIndex(reel, studies.length));
+    };
+
+    const onScroll = () => {
+      if (trailing !== null) window.clearTimeout(trailing);
+      trailing = window.setTimeout(() => {
+        trailing = null;
+        publishCentre();
+      }, SETTLE_MS);
+    };
+
+    const onScrollEnd = () => {
+      if (trailing !== null) {
+        window.clearTimeout(trailing);
+        trailing = null;
+      }
+      publishCentre();
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const slideIndex = Number((entry.target as HTMLElement).dataset.index);
+          if (Number.isInteger(slideIndex)) ratios.set(slideIndex, entry.intersectionRatio);
+        }
+        if (programmatic.current) return;
+        const observed = bestObserved();
+        if (observed < 0 || observed !== centreIndex(reel, studies.length)) return;
+        publish(observed);
+      },
+      { root: reel, threshold: OBSERVER_THRESHOLD },
+    );
+
+    for (const slide of slides) observer.observe(slide);
+    reel.addEventListener("scroll", onScroll, { passive: true });
+    reel.addEventListener("scrollend", onScrollEnd);
+
+    return () => {
+      observer.disconnect();
+      reel.removeEventListener("scroll", onScroll);
+      reel.removeEventListener("scrollend", onScrollEnd);
+      if (trailing !== null) window.clearTimeout(trailing);
+    };
+  }, [studies.length]);
+
   return (
-    <div id="work-archive" className={styles.archive}>
-      <div
-        ref={reelRef}
-        className={styles.reel}
-        aria-label="Portfolio"
-        onPointerEnter={() => onPausedChange(true)}
-        onPointerLeave={() => onPausedChange(false)}
-      >
-        {studies.map((study, studyIndex) => {
-          const active = studyIndex === index;
-          return (
-            <article
-              key={study.url}
-              className={styles.study}
-              data-index={studyIndex}
-              aria-hidden={active ? undefined : true}
-              aria-labelledby={active ? "work-study-title" : undefined}
-            >
-              <div className={styles.preview}>
-                {study.image ? (
-                  <Image
-                    src={study.image.src}
-                    alt={study.image.alt}
-                    width={study.image.width}
-                    height={study.image.height}
-                    className={styles.shot}
-                    sizes="(min-width: 900px) 640px, 100vw"
-                    priority={active}
-                    draggable={false}
-                  />
-                ) : (
-                  <MarketplaysCover />
-                )}
-              </div>
-              <div className={styles.details}>
-                <p className={styles.index}>
-                  {study.number} / {totalLabel}
-                </p>
-                <h2
-                  id={active ? "work-study-title" : undefined}
-                  className={styles.name}
-                >
-                  {study.name}
-                </h2>
-                <p className={styles.description}>{study.description}</p>
-                <a
-                  className={styles.visit}
-                  href={study.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  tabIndex={active ? undefined : -1}
-                >
-                  Visit site <span aria-hidden="true">↗</span>
-                  <span className={styles.srOnly}> (opens in a new tab)</span>
-                </a>
-              </div>
-            </article>
-          );
-        })}
+    <div
+      id="work-archive"
+      className={styles.archive}
+      onPointerEnter={() => onPausedChange(true)}
+      onPointerLeave={() => onPausedChange(false)}
+    >
+      <div className={styles.reelCol}>
+        <div ref={reelRef} className={styles.reel} aria-label="Portfolio">
+          {studies.map((study, studyIndex) => {
+            const active = studyIndex === index;
+            return (
+              <article
+                key={study.url}
+                className={styles.study}
+                data-index={studyIndex}
+                data-site={SITE_IDS[studyIndex]}
+                data-active={active ? "true" : "false"}
+                aria-hidden={active ? undefined : true}
+                aria-labelledby={active ? "work-study-title" : undefined}
+              >
+                <div className={styles.preview}>
+                  {study.image ? (
+                    <Image
+                      src={study.image.src}
+                      alt={study.image.alt}
+                      width={study.image.width}
+                      height={study.image.height}
+                      className={styles.shot}
+                      sizes="(min-width: 900px) 640px, 100vw"
+                      priority={active}
+                      draggable={false}
+                    />
+                  ) : (
+                    <MarketplaysCover />
+                  )}
+                </div>
+                <div className={styles.details}>
+                  <p className={styles.index}>
+                    {study.number} / {totalLabel}
+                  </p>
+                  <h2
+                    id={active ? "work-study-title" : undefined}
+                    className={styles.name}
+                  >
+                    {study.name}
+                  </h2>
+                  <p className={styles.description}>{study.description}</p>
+                  <a
+                    className={styles.visit}
+                    href={study.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    tabIndex={active ? undefined : -1}
+                  >
+                    Visit site <span aria-hidden="true">↗</span>
+                    <span className={styles.srOnly}> (opens in a new tab)</span>
+                  </a>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+        <p className={styles.position}>
+          <span aria-hidden="true">
+            {index + 1} / {total}
+            {paused ? " · Paused" : ""}
+          </span>
+          <span className={styles.srOnly}>
+            {studies[index]?.name}, {index + 1} of {total}
+            {paused ? ", paused" : ", advances every 30 seconds"}
+          </span>
+        </p>
       </div>
-      <p className={styles.position}>
-        <span aria-hidden="true">
-          {index + 1} / {total}
-          {paused ? " · Paused" : ""}
-        </span>
-        <span className={styles.srOnly}>
-          {studies[index]?.name}, {index + 1} of {total}
-          {paused ? ", paused" : ", advances every 30 seconds"}
-        </span>
-      </p>
     </div>
   );
 }

@@ -41,7 +41,7 @@ export function Footer() {
               </li>
             ))}
           </ul>
-          <a href="/#contact" className="ps-button mt-4">
+          <a href="/#scoped-enquiry" className="ps-button mt-4">
             Start a project
           </a>
         </nav>

@@ -1,25 +1,14 @@
 import type { Metadata } from "next";
-import {
-  Fraunces,
-  IBM_Plex_Mono,
-  Montserrat,
-  Plus_Jakarta_Sans,
-} from "next/font/google";
+import { Fraunces, IBM_Plex_Mono, Montserrat } from "next/font/google";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { ThemeProvider, themeInitScript } from "@/components/theme/ThemeProvider";
 import "./globals.css";
 
-const logo = Montserrat({
+const sans = Montserrat({
   subsets: ["latin"],
   display: "swap",
-  weight: ["800", "900"],
-  variable: "--font-logo",
-});
-
-const sans = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-sans",
+  weight: ["500", "600", "700", "800", "900"],
+  variable: "--font-montserrat",
 });
 
 const serif = Fraunces({
@@ -66,14 +55,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       data-theme="light"
       suppressHydrationWarning
-      className={`${logo.variable} ${sans.variable} ${serif.variable} ${mono.variable} h-full`}
+      className={`${sans.variable} ${serif.variable} ${mono.variable} h-full`}
     >
       <head>
         <script
           dangerouslySetInnerHTML={{ __html: themeInitScript }}
         />
       </head>
-      <body className="min-h-full bg-bg font-sans text-fg antialiased">
+      <body className={`${sans.className} min-h-full bg-bg text-fg antialiased`}>
         <ThemeProvider>
           <ScrollToTop />
           {children}

@@ -78,11 +78,65 @@ export function Contact() {
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
   const successRef = useRef<HTMLDivElement>(null);
+  const enquiryRef = useRef<HTMLDivElement>(null);
   const service = serviceTouched ? form.service : queriedService;
 
   useEffect(() => {
     if (status === "success") successRef.current?.focus();
   }, [status]);
+
+  useEffect(() => {
+    const enquiry = enquiryRef.current;
+    if (!enquiry) return;
+
+    let fallback = 0;
+
+    const clearArrived = () => {
+      window.clearTimeout(fallback);
+      enquiry.removeAttribute("data-arrived");
+    };
+
+    const markArrived = () => {
+      const already = enquiry.getAttribute("data-arrived") === "true";
+      enquiry.setAttribute("data-arrived", "true");
+      if (already) {
+        enquiry.style.animation = "none";
+        void enquiry.offsetWidth;
+        enquiry.style.removeProperty("animation");
+      }
+      window.clearTimeout(fallback);
+      fallback = window.setTimeout(clearArrived, 1200);
+    };
+
+    const syncFromHash = () => {
+      if (window.location.hash === "#scoped-enquiry") markArrived();
+      else clearArrived();
+    };
+
+    const onClick = (event: MouseEvent) => {
+      if (!(event.target instanceof Element)) return;
+      const link = event.target.closest('a[href$="#scoped-enquiry"]');
+      if (!link) return;
+      markArrived();
+    };
+
+    const onAnimationEnd = (event: AnimationEvent) => {
+      if (event.target !== enquiry) return;
+      clearArrived();
+    };
+
+    syncFromHash();
+    window.addEventListener("hashchange", syncFromHash);
+    document.addEventListener("click", onClick, true);
+    enquiry.addEventListener("animationend", onAnimationEnd);
+
+    return () => {
+      window.clearTimeout(fallback);
+      window.removeEventListener("hashchange", syncFromHash);
+      document.removeEventListener("click", onClick, true);
+      enquiry.removeEventListener("animationend", onAnimationEnd);
+    };
+  }, []);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -142,9 +196,23 @@ export function Contact() {
           <Testimonials />
         </div>
 
-        <div className={styles.enquiry}>
-          <p id="contact-form-title" className={styles.formTitle}>
-            Scoped enquiry
+        <div
+          id="scoped-enquiry"
+          ref={enquiryRef}
+          className={styles.enquiry}
+        >
+          <h3 id="contact-form-title" className={styles.enquiryHeading}>
+            Start a project.
+          </h3>
+          <p className={styles.emailLine}>
+            Or email{" "}
+            <a
+              className={styles.emailLink}
+              href="mailto:info@pecuniastudios.co.uk"
+            >
+              info@pecuniastudios.co.uk
+            </a>
+            .
           </p>
           {status === "success" ? (
             <div
